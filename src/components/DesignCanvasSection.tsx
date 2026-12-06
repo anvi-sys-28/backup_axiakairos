@@ -151,13 +151,8 @@ export const DesignCanvasSection: React.FC<DesignCanvasSectionProps> = ({
                   tagline="Built by enterprise architects, for enterprise operators."
                   ctaLabel="Explore Axia Kairos"
                   ctaHref="#ourJourney"
-                  bagCount={4}
                   onSearch={() => {
                     const el = document.getElementById("split");
-                    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-                  }}
-                  onBag={() => {
-                    const el = document.getElementById("ourJourney");
                     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
                   }}
                 />

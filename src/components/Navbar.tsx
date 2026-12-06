@@ -85,7 +85,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onContactClick }) => {
       }}
     >
       <div className="max-w-[1200px] mx-auto px-6 sm:px-10 lg:px-12 h-[74px] flex items-center justify-between gap-6">
-        {/* Left Brand: Full Wordmark at Top -> Morphs cleanly to {AK} Monogram with Bottom Underline when Scrolled */}
+        {/* Left Brand: Full Wordmark Across All Scroll Positions */}
         <a
           href="#heroSection"
           onClick={(e) => {
@@ -94,18 +94,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onContactClick }) => {
           }}
           className="text-[19px] sm:text-[21px] font-bold tracking-[-0.03em] text-white uppercase flex items-center shrink-0 transition-all duration-200"
         >
-          {isScrolled ? (
-            <span className="inline-flex flex-col items-center leading-none">
-              <span className="inline-flex items-center text-[20px] font-bold tracking-tight">
-                <span className="text-[#1ED196]">{'{'}</span>
-                <span className="text-white px-0.5">A</span>
-                <span className="text-[#1ED196]">{'}'}</span>
-              </span>
-              <span className="mt-1.5 w-6 h-[1.5px] bg-white/85 rounded-full" />
-            </span>
-          ) : (
-            <span>AXIA KAIROS</span>
-          )}
+          <span>AXIA KAIROS</span>
         </a>
 
         {/* Center Navigation Links */}

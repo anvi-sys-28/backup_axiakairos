@@ -1,15 +1,14 @@
 "use client"
 
 import * as React from "react"
-import { ArrowRight, Menu, Search, ShoppingBag, X } from "lucide-react"
+import { ArrowRight, Search } from "lucide-react"
 
 /**
  * PendulumWipeHero
  *
- * A silver hanger charm hangs on a cord from a pivot far above the frame, and
- * the cord's line is a hard wipe edge between two faces of the same canvas:
- * dark ink (#141414) and bone (#ece7dd). Every swing inverts the face under
- * the cord, and each face advances its headline only while fully hidden.
+ * Interactive pendulum-wipe card: a swinging cord line sweeps across the frame
+ * as a hard wipe edge between two faces (dark ink #141414 and bone #ece7dd),
+ * inverting the face under the cord and advancing headlines while hidden.
  */
 
 export type WipeLink = { label: string; href: string }
@@ -28,12 +27,7 @@ export type PendulumWipeHeroProps = {
   tagline?: string
   ctaLabel?: string
   ctaHref?: string
-  /** Items count shown on the badge button. */
-  bagCount?: number
-  onBag?: () => void
   onSearch?: () => void
-  /** Charm image: transparent, ring at the top centre, 240 x 292 ratio. */
-  charm?: string
   /** Keep swinging while idle. */
   autoplay?: boolean
   className?: string
@@ -41,19 +35,6 @@ export type PendulumWipeHeroProps = {
 
 const INK = "#141414"
 const BONE = "#ece7dd"
-const CHARM =
-  "https://cdn.21st.dev/assets/mirror/ba/ba8ebcd0963f7c93bb622357a14b028750429b87f91856132b81b8f7260508ef.webp"
-
-const FALLBACK_CHARM =
-  "data:image/svg+xml;utf8," +
-  encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 292" fill="none">
-      <circle cx="120" cy="20" r="14" stroke="#9ea3aa" stroke-width="7"/>
-      <rect x="30" y="42" width="180" height="218" rx="34" fill="#d9dce0" stroke="#7c828a" stroke-width="6"/>
-      <path d="M120 96c0-10 14-14 14-24a14 14 0 1 0-28 0" stroke="#18181b" stroke-width="8" stroke-linecap="round"/>
-      <path d="M120 112 66 152h108l-54-40Z" stroke="#18181b" stroke-width="8" stroke-linejoin="round"/>
-    </svg>`
-  )
 
 const DEFAULT_LINKS: WipeLink[] = [
   { label: "New in", href: "#new" },
@@ -250,10 +231,7 @@ export function PendulumWipeHero({
   tagline = "Tailored pieces, cut to last. Season 01 is in.",
   ctaLabel = "Shop the edit",
   ctaHref = "#shop",
-  bagCount = 0,
-  onBag,
   onSearch,
-  charm = CHARM,
   autoplay = true,
   className,
 }: PendulumWipeHeroProps) {
@@ -263,20 +241,9 @@ export function PendulumWipeHero({
   const ropeRef = React.useRef<SVGLineElement>(null)
   const ropeShRef = React.useRef<SVGLineElement>(null)
   const ropeHiRef = React.useRef<SVGLineElement>(null)
-  const boxRef = React.useRef<HTMLDivElement>(null)
-  const charmRef = React.useRef<HTMLButtonElement>(null)
-  const menuBtnRef = React.useRef<HTMLButtonElement>(null)
-  const sheetRef = React.useRef<HTMLDivElement>(null)
 
   const [faces, setFaces] = React.useState({ L: 0, R: 0 })
   const [fit, setFit] = React.useState<Fit | null>(null)
-  const [size, setSize] = React.useState({ w: 0, h: 0 })
-  const [menu, setMenu] = React.useState(false)
-  const [charmSrc, setCharmSrc] = React.useState(charm)
-
-  React.useEffect(() => {
-    setCharmSrc(charm)
-  }, [charm])
 
   const live = React.useRef({
     s: { a1: -0.5, w1: 0, a2: -0.5, w2: 0 } as Swing,
@@ -342,7 +309,6 @@ export function PendulumWipeHero({
       live.current.w = w
       live.current.h = h
       setFit(out)
-      setSize({ w, h })
     }
     measure()
     const fonts = (document as Document & { fonts?: FontFaceSet }).fonts
@@ -436,7 +402,8 @@ export function PendulumWipeHero({
       if (changed) setFaces({ ...st.faces })
 
       const drop = st.reduced ? 1 : dropIn(t)
-      const rl = L * drop
+      const fullSpan = (h - p[1] + 40) / Math.max(0.35, Math.cos(a))
+      const rl = fullSpan * drop
       const rx = p[0] + rl * Math.sin(a)
       const ry = p[1] + rl * Math.cos(a)
       const poly = rightOfLine(p, a, w, h)
@@ -475,13 +442,6 @@ export function PendulumWipeHero({
           ln.setAttribute("y2", (ry + dy).toFixed(2))
         }
       }
-      const box = boxRef.current
-      const ch = charmRef.current
-      if (box && ch) {
-        box.style.transform =
-          "translate(" + (rx - cs / 2).toFixed(2) + "px," + (ry - cs * 0.012).toFixed(2) + "px)"
-        ch.style.transform = "rotate(" + (-s.a2).toFixed(5) + "rad)"
-      }
     }
     raf = requestAnimationFrame(frame)
     return () => {
@@ -491,73 +451,9 @@ export function PendulumWipeHero({
     }
   }, [geo])
 
-  React.useEffect(() => {
-    if (!menu) return
-    const first = sheetRef.current?.querySelector("a")
-    first?.focus()
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setMenu(false)
-        menuBtnRef.current?.focus()
-      }
-    }
-    window.addEventListener("keydown", onKey)
-    return () => window.removeEventListener("keydown", onKey)
-  }, [menu])
-
   const local = (e: { clientX: number; clientY: number }): Pt => {
     const r = rootRef.current!.getBoundingClientRect()
     return [e.clientX - r.left, e.clientY - r.top]
-  }
-
-  const kick = (dir: number, amount: number) => {
-    const st = live.current
-    st.s.w1 += dir * amount
-    st.lastUser = performance.now()
-  }
-  const tugDir = () => {
-    const s = live.current.s
-    return s.w1 !== 0 ? Math.sign(s.w1) : -Math.sign(s.a1 || 1)
-  }
-
-  const onCharmDown = (e: React.PointerEvent<HTMLButtonElement>) => {
-    const st = live.current
-    if (!st.w) return
-    e.currentTarget.setPointerCapture(e.pointerId)
-    const { p } = geo(st.w, st.h, st.reduced)
-    const q = local(e)
-    const a = angleFrom(p, q)
-    st.drag = { id: e.pointerId, to: a, hist: [[performance.now(), a]], moved: 0, x0: q[0], y0: q[1] }
-    st.lastUser = performance.now()
-  }
-  const onCharmMove = (e: React.PointerEvent<HTMLButtonElement>) => {
-    const st = live.current
-    const d = st.drag
-    if (!d || d.id !== e.pointerId) return
-    const { p } = geo(st.w, st.h, st.reduced)
-    const q = local(e)
-    const a = Math.max(-1.2, Math.min(1.2, angleFrom(p, q)))
-    d.to = a
-    d.moved = Math.max(d.moved, Math.hypot(q[0] - d.x0, q[1] - d.y0))
-    const now = performance.now()
-    d.hist.push([now, a])
-    while (d.hist.length > 2 && now - d.hist[0][0] > 90) d.hist.shift()
-    st.lastUser = now
-  }
-  const onCharmUp = (e: React.PointerEvent<HTMLButtonElement>) => {
-    const st = live.current
-    const d = st.drag
-    if (!d || d.id !== e.pointerId) return
-    st.drag = null
-    st.lastUser = performance.now()
-    if (d.moved < 6) {
-      kick(tugDir(), 0.75)
-      return
-    }
-    const h0 = d.hist[0]
-    const h1 = d.hist[d.hist.length - 1]
-    const dt = (h1[0] - h0[0]) / 1000
-    if (dt > 0.008) st.s.w1 = Math.max(-3.2, Math.min(3.2, (h1[1] - h0[1]) / dt))
   }
 
   const onRootMove = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -574,23 +470,11 @@ export function PendulumWipeHero({
     const s = Math.sin(a)
     const along = (q[0] - p[0]) * s + (q[1] - p[1]) * c
     const across = (q[0] - p[0]) * c - (q[1] - p[1]) * s
-    if (along < 0 || along > L * 1.08 || Math.abs(across) > 26) return
+    if (along < 0 || along > L * 1.4 || Math.abs(across) > 26) return
     const mv = (q[0] - prev[0]) * c - (q[1] - prev[1]) * s
     st.s.w1 += Math.max(-0.12, Math.min(0.12, (mv / L) * 1.6))
     st.lastUser = now
   }
-
-  const onCharmKey = (e: React.KeyboardEvent<HTMLButtonElement>) => {
-    if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
-      e.preventDefault()
-      kick(e.key === "ArrowLeft" ? -1 : 1, 0.6)
-    } else if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault()
-      kick(tugDir(), 0.75)
-    }
-  }
-
-  const { charm: charmSize } = geo(size.w || 1440, size.h || 900, false)
 
   const renderFace = (side: "L" | "R") => {
     const bone = side === "L"
@@ -627,29 +511,6 @@ export function PendulumWipeHero({
             <button type="button" className="pwh-tool" tabIndex={tab} onClick={onSearch} aria-label="Search">
               <Search aria-hidden="true" />
               <span className="pwh-tool-label">Search</span>
-            </button>
-            <button
-              type="button"
-              className="pwh-tool"
-              tabIndex={tab}
-              onClick={onBag}
-              aria-label={"Items, " + bagCount}
-            >
-              <ShoppingBag aria-hidden="true" />
-              <span className="pwh-count" style={{ background: fg, color: bg }}>
-                {bagCount}
-              </span>
-            </button>
-            <button
-              ref={bone ? undefined : menuBtnRef}
-              type="button"
-              className="pwh-tool pwh-menu"
-              tabIndex={tab}
-              aria-expanded={menu}
-              aria-label="Menu"
-              onClick={() => setMenu(true)}
-            >
-              <Menu aria-hidden="true" />
             </button>
           </div>
         </header>
@@ -699,73 +560,6 @@ export function PendulumWipeHero({
         <line ref={ropeRef} stroke="#7d7870" strokeWidth={2} strokeLinecap="round" />
         <line ref={ropeHiRef} stroke="rgba(255,255,255,.3)" strokeWidth={0.8} strokeLinecap="round" />
       </svg>
-      <div ref={boxRef} className="pwh-charmbox" style={{ width: charmSize, height: charmSize * 1.2167 }}>
-        <button
-          ref={charmRef}
-          type="button"
-          className="pwh-charm"
-          aria-label="Swing the charm to flip the card"
-          onPointerDown={onCharmDown}
-          onPointerMove={onCharmMove}
-          onPointerUp={onCharmUp}
-          onPointerCancel={onCharmUp}
-          onKeyDown={onCharmKey}
-          style={{ width: charmSize, height: charmSize * 1.2167 }}
-        >
-          <img
-            src={charmSrc}
-            alt=""
-            width={Math.round(charmSize)}
-            height={Math.round(charmSize * 1.2167)}
-            draggable={false}
-            onError={() => setCharmSrc(FALLBACK_CHARM)}
-          />
-        </button>
-      </div>
-      <div
-        ref={sheetRef}
-        className="pwh-sheet"
-        data-open={menu}
-        role="dialog"
-        aria-modal="true"
-        aria-label="Menu"
-        style={{ background: INK, color: BONE }}
-      >
-        <div className="pwh-sheet-top">
-          <span className="pwh-logo">{brand}</span>
-          <button
-            type="button"
-            className="pwh-tool"
-            aria-label="Close menu"
-            tabIndex={menu ? undefined : -1}
-            onClick={() => {
-              setMenu(false)
-              menuBtnRef.current?.focus()
-            }}
-          >
-            <X aria-hidden="true" />
-          </button>
-        </div>
-        <ul>
-          {links.map((l) => (
-            <li key={l.href + l.label}>
-              <a href={l.href} tabIndex={menu ? undefined : -1} onClick={() => setMenu(false)}>
-                {l.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-        <a
-          className="pwh-cta"
-          href={ctaHref}
-          tabIndex={menu ? undefined : -1}
-          onClick={() => setMenu(false)}
-          style={{ background: BONE, color: INK, alignSelf: "flex-start" }}
-        >
-          {ctaLabel}
-          <ArrowRight aria-hidden="true" />
-        </a>
-      </div>
       <p
         style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)", margin: 0 }}
         aria-live="polite"
