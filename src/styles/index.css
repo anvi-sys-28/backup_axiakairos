@@ -63,9 +63,3 @@ html[data-surface="teal"] {
 html {
   scroll-behavior: smooth;
 }
-
-@media (min-width: 768px) {
-  html {
-    zoom: 1.25;
-  }
-}
