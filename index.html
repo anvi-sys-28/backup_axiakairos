@@ -19,7 +19,9 @@
           } else {
             document.documentElement.classList.remove('dark');
           }
-          if (localStorage.getItem('hero-surface') === 'navy') {
+          if (localStorage.getItem('hero-surface') === 'teal') {
+            document.documentElement.dataset.surface = 'teal';
+          } else {
             document.documentElement.dataset.surface = 'navy';
           }
         } catch (e) {}

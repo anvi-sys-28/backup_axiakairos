@@ -198,7 +198,7 @@ export const DesignCanvasSection: React.FC<DesignCanvasSectionProps> = ({
               const pillLabel = `(${i + 1})`;
               const upcoming = milestone.status === "upcoming";
               const period = milestone.date.split(" ").pop() ?? milestone.date;
-              const tint = upcoming ? "#113e3b" : TINTS[i % TINTS.length];
+              const tint = upcoming ? "var(--hero-surface-panel)" : TINTS[i % TINTS.length];
 
               return (
                 <div

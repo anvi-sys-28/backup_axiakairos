@@ -28,7 +28,7 @@ export const SERVICES: ServiceStep[] = [
     title: 'AI, Blockchain, and IoT Integration',
     subtitle: 'Autonomous agentic workflows, smart contracts, and real-time edge telemetry connected directly to core ERP systems.',
     description: 'Connect physical operations to autonomous enterprise cores with unified edge sensor telemetry, cryptographically verified smart contracts, and real-time ERP execution.',
-    image: '/1.png',
+    image: '/1.webp',
     tags: ['Multi-Agent Workflows', 'Smart Contracts', 'Edge IoT Telemetry']
   },
   {
@@ -38,7 +38,7 @@ export const SERVICES: ServiceStep[] = [
     title: 'Application Managed IT Services (AMS)',
     subtitle: 'Proactive SLA-backed support, continuous performance tuning, and 24/7 enterprise application monitoring across global hubs.',
     description: 'Mission-critical application support combining 24/7 follow-the-sun command centers, automated incident self-healing, and clean core SAP S/4HANA governance.',
-    image: '/2.png',
+    image: '/2.webp',
     tags: ['24/7 Global Command', 'Predictive AIOps', 'SLA Performance Guarantee']
   },
   {
@@ -48,7 +48,7 @@ export const SERVICES: ServiceStep[] = [
     title: 'Business Process Automation',
     subtitle: 'End-to-end intelligent RPA, document AI, and automated process cutovers delivering 80% cycle-time reduction.',
     description: 'Eliminate repetitive paperwork with cognitive vision document AI, side-by-side BTP workflow orchestration, and automated transaction pipelines.',
-    image: '/3.png',
+    image: '/3.webp',
     tags: ['Cognitive Document AI', 'BTP Orchestration', 'Dynamic Process Mining']
   },
   {
@@ -58,7 +58,7 @@ export const SERVICES: ServiceStep[] = [
     title: 'Cloud Platform Modernization',
     subtitle: 'Cloud-native architecture, sovereign hybrid migrations, and infrastructure automation across AWS, Azure, and Google Cloud.',
     description: 'Resilient multi-cloud foundations engineered with zero-downtime cutovers, containerized Kubernetes microservices, and FinOps cost optimization.',
-    image: '/4.png',
+    image: '/4.webp',
     tags: ['Hyperscaler Landing Zones', 'Zero-Downtime Migration', 'FinOps Governance']
   },
   {
@@ -68,7 +68,7 @@ export const SERVICES: ServiceStep[] = [
     title: 'Data Engineering and Analytics',
     subtitle: 'Unified enterprise data fabric, real-time pipeline automation, and predictive business intelligence for executive decision-making.',
     description: 'Unified modern data fabrics connecting SAP Datasphere, Snowflake, and BigQuery with real-time Kafka streaming and executive BI dashboards.',
-    image: '/5.png',
+    image: '/5.webp',
     tags: ['Unified Data Fabric', 'Real-Time Streaming', 'Predictive Dashboards']
   }
 ];

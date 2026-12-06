@@ -12,7 +12,7 @@ const CHIP =
 const Flag: React.FC<{ code: string; label: string }> = ({ code, label }) => (
   <span className={CHIP} title={label}>
     <img
-      src={`/flags/${code}.png`}
+      src={`/flags/${code}.webp`}
       alt={label}
       className="block h-full w-auto select-none"
       draggable={false}

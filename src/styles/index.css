@@ -28,20 +28,20 @@
   --chart-4: #f59e0b;
   --gut: clamp(20px, 5.7vw, 82px);
 
-  /* First-section surface. Toggled between deep teal and navy. */
-  --hero-surface: #0c3633;
-  --hero-surface-high: #0d3a37;
-  --hero-surface-deep: #092b28;
-  --hero-surface-panel: #0a2f2c;
-  --hero-surface-rgb: 12, 54, 51;
-}
-
-html[data-surface="navy"] {
+  /* First-section surface. Navy is default; toggled to deep teal via SurfaceToggle. */
   --hero-surface: #0f172a;
   --hero-surface-high: #111c33;
   --hero-surface-deep: #0a1120;
   --hero-surface-panel: #0d1626;
   --hero-surface-rgb: 15, 23, 42;
+}
+
+html[data-surface="teal"] {
+  --hero-surface: #0c3633;
+  --hero-surface-high: #0d3a37;
+  --hero-surface-deep: #092b28;
+  --hero-surface-panel: #0a2f2c;
+  --hero-surface-rgb: 12, 54, 51;
 }
 
 .dark {
@@ -62,4 +62,10 @@ html[data-surface="navy"] {
 
 html {
   scroll-behavior: smooth;
+}
+
+@media (min-width: 768px) {
+  html {
+    zoom: 1.25;
+  }
 }

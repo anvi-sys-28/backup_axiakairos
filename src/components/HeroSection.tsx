@@ -46,9 +46,9 @@ interface HeroSectionProps {
 type ShowcaseStage = 'image' | 'lines' | 'crowd';
 
 const STAGE_DURATIONS_MS: Record<ShowcaseStage, number> = {
-  image: 15000,
-  lines: 5000,
-  crowd: 15000,
+  image: 5000,
+  lines: 10000,
+  crowd: 10000,
 };
 
 const NEXT_STAGE: Record<ShowcaseStage, ShowcaseStage> = {
@@ -352,7 +352,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <div className="relative h-[380px] sm:h-[440px] lg:h-[470px] w-full overflow-hidden rounded-[2px] border border-white/15 bg-[#f6f8ef]">
               {boxStage === 'image' && (
                 <img
-                  src="/assets/careers_team.jpg"
+                  src="/assets/careers_team.webp"
                   alt="Axia Kairos enterprise consulting team"
                   draggable={false}
                   className="h-full w-full select-none object-cover object-center grayscale contrast-[1.06] brightness-[0.96]"

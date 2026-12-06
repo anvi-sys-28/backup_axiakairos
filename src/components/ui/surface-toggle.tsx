@@ -11,8 +11,8 @@ export type Surface = "teal" | "navy";
 const STORAGE_KEY = "hero-surface";
 
 function readSurface(): Surface {
-  if (typeof document === "undefined") return "teal";
-  return document.documentElement.dataset.surface === "navy" ? "navy" : "teal";
+  if (typeof document === "undefined") return "navy";
+  return document.documentElement.dataset.surface === "teal" ? "teal" : "navy";
 }
 
 interface SurfaceToggleProps {
