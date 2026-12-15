@@ -7,6 +7,7 @@ interface DubaiRoadmapSectionProps {
   id?: string;
   isLayered?: boolean;
   isDark?: boolean;
+  hideViewMore?: boolean;
 }
 
 export interface ServiceStep {
@@ -77,6 +78,7 @@ export const DubaiRoadmapSection: React.FC<DubaiRoadmapSectionProps> = ({
   id = 'split',
   isLayered = false,
   isDark = false,
+  hideViewMore = false,
 }) => {
   const navigate = useNavigate();
   const [activeStep, setActiveStep] = useState<number>(1);
@@ -185,20 +187,22 @@ export const DubaiRoadmapSection: React.FC<DubaiRoadmapSectionProps> = ({
                 );
               })}
 
-              {/* 6th Option: View more \/ */}
-              <button
-                type="button"
-                onClick={handleViewMore}
-                className="dubai-step-item dubai-view-more-btn group hover:bg-[#073b3a]/[0.06] dark:hover:bg-[#073b3a]/30"
-                title="Navigate to Services Page"
-              >
-                <span className="dubai-step-badge !bg-[#073b3a]/[0.08] dark:!bg-[#073b3a]/40 !text-[#073b3a] dark:!text-[#5eead4] border border-[#073b3a]/20 dark:border-[#2dd4bf]/30 group-hover:!bg-[#073b3a]/15 transition-colors">
-                  <ChevronDown className="w-3.5 h-3.5" />
-                </span>
-                <span className="leading-tight font-semibold text-[#073b3a] dark:text-[#5eead4] flex items-center justify-between w-full">
-                  <span>View more \/</span>
-                </span>
-              </button>
+              {/* 6th Option: View more \/ (omitted on /services page itself) */}
+              {!hideViewMore && (
+                <button
+                  type="button"
+                  onClick={handleViewMore}
+                  className="dubai-step-item dubai-view-more-btn group hover:bg-[#073b3a]/[0.06] dark:hover:bg-[#073b3a]/30"
+                  title="Navigate to Services Page"
+                >
+                  <span className="dubai-step-badge !bg-[#073b3a]/[0.08] dark:!bg-[#073b3a]/40 !text-[#073b3a] dark:!text-[#5eead4] border border-[#073b3a]/20 dark:border-[#2dd4bf]/30 group-hover:!bg-[#073b3a]/15 transition-colors">
+                    <ChevronDown className="w-3.5 h-3.5" />
+                  </span>
+                  <span className="leading-tight font-semibold text-[#073b3a] dark:text-[#5eead4] flex items-center justify-between w-full">
+                    <span>View more \/</span>
+                  </span>
+                </button>
+              )}
             </div>
           </div>
 

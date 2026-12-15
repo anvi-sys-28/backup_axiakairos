@@ -383,12 +383,12 @@ export function WordmarkRevealFooter({
                 data-letter={i}
                 aria-hidden="true"
                 onPointerEnter={() => glint(i)}
-                className="inline-block will-change-transform"
+                className={`inline-block will-change-transform ${letter === "®" ? "align-top" : ""}`}
                 style={{ transform: isRevealed ? "translateY(0%)" : "translateY(110%)" }}
               >
                 <span
                   data-glyph
-                  className="inline-block transition-transform duration-150 ease-out will-change-transform motion-reduce:transition-none"
+                  className={`inline-block transition-transform duration-150 ease-out will-change-transform motion-reduce:transition-none ${letter === "®" ? "mt-[0.22em] ml-[0.06em] align-top text-[0.26em] font-bold" : ""}`}
                   style={{
                     transform: hover === i ? "translateY(-6px)" : "translateY(0px)",
                     color: "var(--wm)",
@@ -420,7 +420,7 @@ export function WordmarkRevealFooter({
                   <span
                     key={`${i}-${letter}`}
                     data-mirror={i}
-                    className="inline-block transition-transform duration-150 ease-out will-change-transform motion-reduce:transition-none"
+                    className={`inline-block transition-transform duration-150 ease-out will-change-transform motion-reduce:transition-none ${letter === "®" ? "mt-[0.22em] ml-[0.06em] align-top text-[0.26em] font-bold" : ""}`}
                     style={{ transform: hover === i ? "translateY(-6px)" : "translateY(0px)", color: "var(--wm)", filter: "blur(1px)" }}
                   >
                     {letter === " " ? " " : letter}

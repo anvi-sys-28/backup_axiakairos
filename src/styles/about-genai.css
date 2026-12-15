@@ -1,0 +1,269 @@
+/* ==========================================================================
+   Our Intelligence Engine - Enterprise Generative AI Section Styles
+   Fixed Left Column + Infinite Vertical Auto-Scrolling Right Multi-Interface Loop
+   ========================================================================== */
+
+.genai-about-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: #faf8f5;
+  color: #0f172a;
+  overflow-x: clip;
+  overflow-y: visible;
+  box-sizing: border-box;
+  padding: 96px 0 32px 0;
+  display: flex;
+  align-items: center;
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease, color 0.3s ease;
+}
+
+@media (min-width: 1025px) {
+  .genai-about-section {
+    height: 100vh;
+    max-height: 100vh;
+    min-height: 680px;
+  }
+}
+
+.genai-about-section.is-layered {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.genai-about-section.is-hidden {
+  opacity: 0;
+  transform: translateY(24px);
+  pointer-events: none;
+}
+
+/* Dark Mode Override */
+.dark .genai-about-section,
+html.dark .genai-about-section {
+  background: #141414 !important;
+  color: #FFFFFF !important;
+}
+
+/* Background Atmospheric Aura */
+.genai-atmo-glow {
+  position: absolute;
+  top: 6%;
+  left: 12%;
+  width: 55vw;
+  height: 55vw;
+  max-width: 780px;
+  max-height: 780px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(12, 112, 117, 0.06) 0%, rgba(212, 163, 115, 0.04) 45%, rgba(250, 248, 245, 0) 70%);
+  pointer-events: none;
+  filter: blur(80px);
+  z-index: 0;
+  transition: background 0.4s ease;
+}
+
+.dark .genai-atmo-glow,
+html.dark .genai-atmo-glow {
+  background: radial-gradient(circle, rgba(253, 246, 226, 0.08) 0%, rgba(212, 163, 115, 0.04) 45%, rgba(20, 20, 20, 0) 70%);
+}
+
+/* ==========================================================================
+   Two-Column Fixed-Left + Auto-Scrolling Loop Right Layout
+   ========================================================================== */
+.genai-section2-layout {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: clamp(300px, 31%, 400px) minmax(0, 1fr);
+  gap: clamp(24px, 3.2vw, 52px);
+  max-width: 1440px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 0 clamp(20px, 4.5vw, 72px);
+  box-sizing: border-box;
+  align-items: center;
+}
+
+.genai-col-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(12px, 1.6vh, 20px);
+  background: transparent;
+  padding: 0;
+}
+
+@media (min-width: 1025px) {
+  .genai-col-left {
+    height: clamp(520px, calc(100vh - 144px), 780px);
+  }
+}
+
+.genai-about-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.genai-orb-chamber-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 0;
+}
+
+.genai-orb-chamber {
+  position: relative;
+  width: clamp(176px, 21vh, 240px);
+  height: clamp(176px, 21vh, 240px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.genai-main-orb-wrapper {
+  position: relative;
+  z-index: 2;
+  width: 150px;
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: scale(2.75);
+  transform-origin: center center;
+}
+
+.genai-orby-text-card {
+  display: flex;
+  flex-direction: column;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  transition: all 0.3s ease;
+}
+
+/* Right Column Wrapper */
+.genai-col-right {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  width: 100%;
+  position: relative;
+}
+
+/* Seamless Vertical Auto-Scroll Viewport on Desktop */
+.genai-right-loop {
+  width: 100%;
+  min-width: 0;
+}
+
+@media (min-width: 1025px) {
+  .genai-right-loop {
+    height: clamp(490px, calc(100vh - 178px), 746px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding: 8px 2px 16px;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 3.5%, black 95%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, black 3.5%, black 95%, transparent 100%);
+  }
+
+  .genai-right-loop::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.genai-interface-set {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(32px, 4.5vh, 48px);
+}
+
+.genai-interface-set + .genai-interface-set {
+  margin-top: clamp(32px, 4.5vh, 48px);
+}
+
+.genai-interface-block {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+}
+
+.genai-reactflow-box {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: clamp(390px, 54vh, 520px);
+  min-height: 360px;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
+}
+
+.genai-crowd-box {
+  width: 100%;
+  height: clamp(380px, 50vh, 490px);
+  min-height: 360px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+}
+
+.dark .genai-crowd-box {
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+@media (max-width: 1024px) {
+  .genai-about-section {
+    padding: 88px 0 56px;
+    display: block;
+  }
+
+  .genai-section2-layout {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    align-items: start;
+  }
+
+  .genai-col-left {
+    height: auto;
+  }
+
+  .genai-right-loop {
+    height: auto;
+    overflow: visible;
+  }
+
+  .genai-reactflow-box {
+    height: 440px;
+    min-height: 440px;
+  }
+
+  .genai-crowd-box {
+    height: 400px;
+    min-height: 360px;
+  }
+}
+
+@media (max-width: 640px) {
+  .genai-about-section {
+    padding: 80px 4px 48px;
+  }
+
+  .genai-orb-chamber {
+    width: 210px;
+    height: 210px;
+  }
+
+  .genai-main-orb-wrapper {
+    transform: scale(2.4);
+  }
+}

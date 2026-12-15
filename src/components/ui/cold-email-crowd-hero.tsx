@@ -1,16 +1,16 @@
 "use client";
 
-/* Signal-led enterprise engagement section: a crowd walks past, a transformation
-   signal pops over a stakeholder, an AI insight is typed, a dispatch flies along
-   an arc, and the response comes back. Port of the Reachable hero (Open Peeps
-   crowd + canvas beams), served with local /peeps SVG assets. */
-import React, { useEffect, useRef } from "react";
+/* Autonomous Signal & AI Capability Crowd Animation:
+   A crowd walks past, an operational/AI signal pops over one person, an AI action
+   line is typed, a dispatch pulse flies along a bezier arc, and the verified outcome
+   comes back. Adapted from Reachable hero for embedded showcase or full-hero usage. */
+import { useEffect, useId, useRef } from "react";
 import { animate, stagger } from "motion";
 
-/* Open Peeps (CC0) crowd + logo, served from /public/peeps */
-const ASSET = (id: string) => `/peeps/${id}.svg`;
+/* Open Peeps (CC0) crowd assets served from public bucket */
+const ASSET = (id: string) =>
+  `https://wbarljqnwyapytycfglm.supabase.co/storage/v1/object/public/canvas_assets/c5b084d7-d978-4942-8775-19c92226e9c1/${id}.svg`;
 const LOGO = ASSET("7be04170-e14f-416c-860b-0a96c13fb164");
-const MARK = ASSET("409b2de1-6b00-4a67-bb3c-1c822ec6ce82");
 const PEEPS = [
   "381d6479-f5b5-49ca-82f3-474c87c62996",
   "9df39fca-20db-4273-bf7e-488d04a13321",
@@ -45,64 +45,63 @@ export type Reach = {
   reply: string;
 };
 
-export const AXIA_SIGNAL_DATA: Reach[] = [
+export const AXIA_CAPABILITY_SIGNALS: Reach[] = [
   {
     tag: "Cloud Ops",
     tc: "route",
     signal: "Multi-cloud workloads scaled 3× this quarter",
     lab: "AI · FinOps",
-    line: "Automating sovereign landing zones across AWS & Azure —",
-    rtag: "Scheduled",
-    rc: "plain",
-    reply: "Can you walk our platform team through the architecture?",
+    line: "Rebalancing Azure & AWS Kubernetes nodes —",
+    rtag: "Optimized",
+    rc: "route",
+    reply: "38% compute cost saved with zero SLA latency",
   },
   {
-    tag: "SAP ECC",
+    tag: "SAP S/4HANA",
     tc: "caution",
-    signal: "Enterprise core nearing 2027 deadline",
-    lab: "AI · Assessment",
-    line: "Clean-core S/4HANA cutover blueprint —",
+    signal: "Month-end invoice batch peaked 4× above baseline",
+    lab: "AI · Clean Core",
+    line: "Running autonomous BTP invoice reconciliation —",
+    rtag: "Resolved",
+    rc: "route",
+    reply: "1,420 entries posted cleanly in 1.8 seconds",
+  },
+  {
+    tag: "Private RAG",
+    tc: "plain",
+    signal: "Audit team queried 240 vendor compliance clauses",
+    lab: "AI · Knowledge Graph",
+    line: "Traversing sovereign enterprise document index —",
+    rtag: "Verified",
+    rc: "route",
+    reply: "Cited exact policy clauses across 12,000 files",
+  },
+  {
+    tag: "Agentic AI",
+    tc: "caution",
+    signal: "Port logistics delay flagged on EMEA shipment #409",
+    lab: "AI · Orchestrator",
+    line: "Simulating alternate warehouse & SAP stock route —",
     rtag: "Approved",
     rc: "route",
-    reply: "Let’s review the roadmap Thursday at 2pm",
-  },
-  {
-    tag: "SAP BTP",
-    tc: "caution",
-    signal: "Manual approvals slowing financial close",
-    lab: "AI · Automation",
-    line: "Side-by-side BTP workflow reduces cycle time by 80% —",
-    rtag: "Priority",
-    rc: "caution",
-    reply: "Please connect directly with our VP of Enterprise IT",
-  },
-  {
-    tag: "Datasphere",
-    tc: "route",
-    signal: "Plant telemetry disconnected from live BI",
-    lab: "Step 1 · Fabric",
-    line: "Unified real-time semantic data layer —",
-    rtag: "Live",
-    rc: "route",
-    reply: "Can we deploy a pilot across our North America hubs?",
+    reply: "Reroute approved in Teams; inventory updated",
   },
 ];
 
 const CSS = `
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400..600&display=swap');
-.rch{--base:#f5f9f4;--c1:#b5d98c;--c2:#8cc5a6;--c3:#c6e4f1;--c4:#eef5e2;--ac:7,59,58;--route2:#0b4c4a;--tint:#e6f1eb;--rline:#cfe4d8;--route:rgb(var(--ac));--panel:#fff;--ink:#37352f;--ink2:#504e49;--muted:#6b6a65;--dome-c:#ffffff;--dome-e:rgba(255,255,255,.86)}
-.rch.rch-dark{--base:#0a0b0d;--c1:#073b3a;--c2:#0d9488;--c3:#0c4a6e;--c4:#112928;--ac:20,184,166;--route2:#0d9488;--tint:rgba(20,184,166,0.16);--rline:rgba(45,212,191,0.22);--route:rgb(var(--ac));--panel:#14171d;--ink:#f8fafc;--ink2:#cbd5e1;--muted:#94a3b8;--dome-c:#0a0b0d;--dome-e:rgba(10,11,13,.88)}
+.rch{--base:#f5f9f4;--c1:#b5d98c;--c2:#8cc5a6;--c3:#c6e4f1;--c4:#eef5e2;--ac:7,59,58;--route2:#0c4d4b;--tint:#e6f1eb;--rline:#cfe4d8;--route:rgb(var(--ac));--panel:#fff;--ink:#37352f;--ink2:#504e49;--muted:#6b6a65}
 .rch,.rch *{box-sizing:border-box}
-.rch{position:relative;width:100%;height:100vh;min-height:900px;overflow:hidden;background:var(--base);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased;transition:background .35s ease,color .35s ease}
-.rch a,.rch button{color:inherit;text-decoration:none}
+.rch{position:relative;width:100%;overflow:hidden;background:var(--base);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.rch.rch-full{height:100vh;min-height:900px}
+.rch.rch-embedded{height:100%;min-height:380px}
+.rch a{color:inherit;text-decoration:none}
 .rch .bg{position:absolute;inset:0;overflow:hidden;background:var(--base)}
-.rch .bg i{position:absolute;border-radius:50%;filter:blur(80px);opacity:.2;will-change:transform}
-.rch.rch-dark .bg i{opacity:.28}
-.rch .b1{left:-14%;top:48%;width:58%;height:84%;background:var(--c1);animation:rch-d1 24s ease-in-out infinite alternate}
-.rch .b2{left:24%;top:58%;width:54%;height:76%;background:var(--c2);animation:rch-d2 28s ease-in-out infinite alternate}
-.rch .b3{right:-16%;top:42%;width:56%;height:88%;background:var(--c3);animation:rch-d3 26s ease-in-out infinite alternate}
-.rch .b4{left:52%;top:52%;width:26%;height:36%;background:var(--c4);animation:rch-d2 20s ease-in-out infinite alternate-reverse}
-.rch .dome{position:absolute;left:-28%;right:-28%;top:-52%;height:112%;border-radius:50%;background:radial-gradient(closest-side,var(--dome-c) 64%,var(--dome-e) 78%,rgba(255,255,255,0) 100%)}
+.rch .bg i{position:absolute;border-radius:50%;filter:blur(72px);opacity:.22;will-change:transform}
+.rch .b1{left:-14%;top:42%;width:58%;height:84%;background:var(--c1);animation:rch-d1 24s ease-in-out infinite alternate}
+.rch .b2{left:24%;top:52%;width:54%;height:76%;background:var(--c2);animation:rch-d2 28s ease-in-out infinite alternate}
+.rch .b3{right:-16%;top:38%;width:56%;height:88%;background:var(--c3);animation:rch-d3 26s ease-in-out infinite alternate}
+.rch .b4{left:52%;top:48%;width:26%;height:36%;background:var(--c4);animation:rch-d2 20s ease-in-out infinite alternate-reverse}
+.rch .dome{position:absolute;left:-28%;right:-28%;top:-54%;height:112%;border-radius:50%;background:radial-gradient(closest-side,#fff 64%,rgba(255,255,255,.86) 78%,rgba(255,255,255,0) 100%)}
 .rch .grain{position:absolute;inset:0;width:100%;height:100%;opacity:.05}
 @keyframes rch-d1{to{transform:translate(9%,-7%) scale(1.08)}}
 @keyframes rch-d2{to{transform:translate(-8%,-5%) scale(1.1)}}
@@ -116,20 +115,14 @@ const CSS = `
 .rch .links a{opacity:.8;transition:opacity .2s}
 .rch .links a:hover{opacity:1}
 .rch .acts{display:flex;align-items:center;gap:6px}
-.rch .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:10px;border:1px solid rgba(55,53,47,.12);background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--ink);font-size:14.5px;font-weight:500;cursor:pointer;transition:background .2s,transform .35s cubic-bezier(.3,1.6,.5,1),box-shadow .3s}
+.rch .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:10px;border:1px solid rgba(55,53,47,.1);background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--ink);font-size:14.5px;font-weight:500;transition:background .2s,transform .35s cubic-bezier(.3,1.6,.5,1),box-shadow .3s}
 .rch .btn:hover{background:#fff}
-.rch.rch-dark .btn{border-color:rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#f8fafc}
-.rch.rch-dark .btn:hover{background:rgba(255,255,255,.12)}
 .rch .btn.ghost{border-color:transparent;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
 .rch .btn.pri{border-color:transparent;background:var(--route);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 10px 24px -10px rgba(var(--ac),.75)}
-.rch.rch-dark .btn.pri{color:#042a2b}
-.rch .btn.pri:hover{background:var(--route2);transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 16px 30px -10px rgba(var(--ac),.8)}
-.rch.rch-dark .btn.pri:hover{color:#fff}
-.rch .hero{position:absolute;z-index:6;left:0;right:0;top:92px;padding:0 20px;text-align:center}
-.rch.no-nav .hero{top:88px}
+.rch .hero{position:absolute;z-index:6;left:0;right:0;top:92px;text-align:center}
 .rch .kick{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
 .rch .kick i{width:6px;height:6px;border-radius:50%;background:var(--route);box-shadow:0 0 0 4px rgba(var(--ac),.16)}
-.rch h1{margin:18px 0 0;font-family:"Source Serif 4",ui-serif,Georgia,serif;font-size:clamp(2.5rem,5.8vw,5.4rem);line-height:1.05;letter-spacing:-0.03em;font-weight:400;color:var(--ink)}
+.rch h1{margin:18px 0 0;font-family:"Source Serif 4",ui-serif,Georgia,serif;font-size:88px;line-height:1.05;letter-spacing:-2.6px;font-weight:400}
 .rch h1 .w{display:inline-block}
 .rch h1 em{font-style:italic;color:var(--route)}
 .rch .ph{position:relative;white-space:nowrap}
@@ -137,123 +130,92 @@ const CSS = `
 .rch .ph.hit::after{animation:rch-mark 1.8s cubic-bezier(.5,0,.2,1)}
 .rch .ph.lit::after{transform:none;opacity:1}
 @keyframes rch-mark{0%{transform:scaleX(0);opacity:1}28%{transform:scaleX(1);opacity:1}76%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
-.rch .lead{max-width:780px;margin:20px auto 0;font-size:clamp(15px,1.25vw,18px);line-height:1.6;color:var(--muted)}
-.rch .ctas{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:26px}
+.rch .lead{max-width:900px;margin:22px auto 0;font-size:18px;line-height:1.6;color:var(--muted)}
+.rch .ctas{display:flex;justify-content:center;gap:10px;margin-top:26px}
 .rch .ctas .btn{height:48px;padding:0 22px;border-radius:12px;font-size:15.5px;font-weight:600}
-.rch .beacon{position:absolute;z-index:5;left:50%;top:414px;width:60px;height:60px;margin-left:-30px}
-.rch .btile{width:100%;height:100%;border-radius:18px;background:var(--route);display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 0 6px rgba(255,255,255,.65),0 0 0 7px rgba(var(--ac),.16),0 18px 34px -12px rgba(var(--ac),.75)}
-.rch.rch-dark .btile{box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 0 6px rgba(20,23,29,.85),0 0 0 7px rgba(var(--ac),.28),0 18px 34px -12px rgba(var(--ac),.5)}
-.rch .btile img,.rch .btile svg{width:27px;height:31px;display:block}
+.rch .beacon{position:absolute;z-index:5;left:50%;top:414px;height:54px;transform:translateX(-50%);width:max-content}
+.rch.rch-embedded .beacon{top:28px;height:48px}
+.rch .btile{width:100%;height:100%;padding:0 20px;border-radius:14px;background:var(--route);color:#fff;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;font-size:13px;font-weight:800;letter-spacing:.14em;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 0 0 5px rgba(255,255,255,.7),0 0 0 6px rgba(var(--ac),.16),0 16px 30px -10px rgba(var(--ac),.7)}
 .rch .compose{position:absolute;z-index:5;left:50%;top:488px;pointer-events:none}
-.rch .cen{position:absolute;left:0;top:0;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px)}
-.rch .cbox{display:flex;align-items:center;gap:8px;height:30px;padding:0 13px 0 5px;border-radius:999px;background:rgba(255,255,255,.94);border:1px solid rgba(55,53,47,.08);box-shadow:0 14px 30px -14px rgba(30,40,35,.4);font-size:13px;white-space:nowrap;transform:scale(0);transform-origin:50% 0;overflow:hidden;text-overflow:ellipsis}
-.rch.rch-dark .cbox{background:rgba(20,23,29,.94);border-color:rgba(255,255,255,.12);color:#f8fafc;box-shadow:0 14px 30px -14px rgba(0,0,0,.75)}
-.rch .cbox .lab{height:20px;padding:0 8px;border-radius:999px;background:var(--tint);color:var(--route2);font:500 11px/20px "JetBrains Mono",ui-monospace,monospace}
-.rch.rch-dark .cbox .lab{color:#5eead4}
-.rch .caret{width:1.5px;height:14px;margin-left:-6px;background:var(--route);animation:rch-blink 1s steps(1) infinite}
+.rch.rch-embedded .compose{top:92px}
+.rch .cen{position:absolute;left:0;top:0;transform:translateX(-50%);width:max-content}
+.rch .cbox{display:flex;align-items:center;gap:8px;height:28px;padding:0 12px 0 5px;border-radius:999px;background:rgba(255,255,255,.94);border:1px solid rgba(55,53,47,.08);box-shadow:0 12px 26px -12px rgba(30,40,35,.35);font-size:12px;white-space:nowrap;transform:scale(0);transform-origin:50% 0}
+.rch .cbox .lab{height:19px;padding:0 8px;border-radius:999px;background:var(--tint);color:var(--route2);font:500 10.5px/19px ui-monospace,SFMono-Regular,Menlo,monospace}
+.rch .caret{width:1.5px;height:13px;margin-left:-5px;background:var(--route);animation:rch-blink 1s steps(1) infinite}
 @keyframes rch-blink{50%{opacity:0}}
 .rch .crowd{position:absolute;z-index:2;left:0;right:0;top:540px;height:360px;pointer-events:none}
+.rch.rch-embedded .crowd{top:44%;height:56%}
 .rch .pw{position:absolute;left:0}
 .rch .pe{width:100%;height:100%;will-change:transform;transform-origin:50% 88%}
 .rch .hp{position:relative;width:100%;height:100%}
-.rch .pw img{display:block;width:100%;height:100%;transition:filter .45s,opacity .45s,transform .5s cubic-bezier(.3,1.6,.5,1)}
-.rch .ok{position:absolute;left:64%;top:8%;width:24px;height:24px;border-radius:50%;background:var(--route);box-shadow:0 0 0 2.5px #fff,0 6px 12px -4px rgba(var(--ac),.6);display:grid;place-items:center;transform:scale(0);transition:transform .45s cubic-bezier(.3,1.7,.5,1)}
-.rch .ok svg{width:13px;height:13px}
+.rch .pw img{display:block;width:100%;height:100%;transition:filter .45s,transform .5s cubic-bezier(.3,1.6,.5,1)}
+.rch .ok{position:absolute;left:64%;top:8%;width:22px;height:22px;border-radius:50%;background:var(--route);box-shadow:0 0 0 2.5px #fff,0 6px 12px -4px rgba(var(--ac),.6);display:grid;place-items:center;transform:scale(0);transition:transform .45s cubic-bezier(.3,1.7,.5,1)}
+.rch .ok svg{width:12px;height:12px}
 .rch .pw.done .ok{transform:scale(1)}
 .rch .tip{position:absolute;z-index:4;left:0;top:0;pointer-events:none;will-change:transform}
 .rch .tip .cen{top:auto;bottom:0}
-.rch .tbox{position:relative;display:flex;align-items:center;gap:8px;height:36px;padding:0 13px 0 7px;border-radius:12px;background:var(--panel);border:1px solid rgba(55,53,47,.08);box-shadow:0 18px 40px -16px rgba(30,40,35,.42),0 2px 6px -2px rgba(30,40,35,.12);font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap;transform:scale(0);transform-origin:50% 100%}
-.rch.rch-dark .tbox{border-color:rgba(255,255,255,.12);box-shadow:0 18px 40px -16px rgba(0,0,0,.75)}
+.rch .tbox{position:relative;display:flex;align-items:center;gap:7px;height:34px;padding:0 12px 0 7px;border-radius:11px;background:var(--panel);border:1px solid rgba(55,53,47,.09);box-shadow:0 16px 36px -14px rgba(30,40,35,.4),0 2px 6px -2px rgba(30,40,35,.12);font-size:12px;font-weight:600;white-space:nowrap;transform:scale(0);transform-origin:50% 100%}
 .rch .tbox::after{content:"";position:absolute;left:50%;bottom:-5px;width:9px;height:9px;margin-left:-5px;background:var(--panel);border-right:1px solid rgba(55,53,47,.08);border-bottom:1px solid rgba(55,53,47,.08);transform:rotate(45deg)}
-.rch.rch-dark .tbox::after{border-color:rgba(255,255,255,.12)}
 .rch .tbox.reply{font-weight:500}
-.rch .tg{display:inline-flex;align-items:center;height:22px;padding:0 7px;border-radius:6px;font-size:12px;font-weight:500}
+.rch .tg{display:inline-flex;align-items:center;height:21px;padding:0 7px;border-radius:6px;font-size:11px;font-weight:600}
 .rch .tg.caution{color:#7a5a12;background:#fbf3db}
-.rch .tg.route{color:#073b3a;background:#dff0ef}
-.rch .tg.plain{color:rgb(75,74,71);background:rgb(239,239,237)}
-.rch.rch-dark .tg.caution{color:#fcd34d;background:rgba(245,158,11,.18)}
-.rch.rch-dark .tg.route{color:#5eead4;background:rgba(20,184,166,.2)}
-.rch.rch-dark .tg.plain{color:#cbd5e1;background:rgba(255,255,255,.1)}
-.rch.rch-box{height:100%;min-height:0}
-.rch.rch-box .beacon{top:26px;width:56px;height:56px;margin-left:-28px}
-.rch.rch-box .btile{border-radius:16px}
-.rch.rch-box .btile img,.rch.rch-box .btile svg{width:24px;height:28px}
-.rch.rch-box .compose{top:92px}
-.rch.rch-box .crowd{top:40%;height:60%}
-@media (max-width:768px){.rch .links{display:none}.rch .hero{top:64px}.rch.no-nav .hero{top:48px}}
+.rch .tg.route{color:#0f5132;background:#e6f1eb}
+.rch .tg.plain{color:#4b4a47;background:#efefed}
+.rch .watermark{position:absolute;top:16px;right:20px;z-index:6;font:500 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.22em;text-transform:uppercase;color:rgba(15,23,42,.38);pointer-events:none;user-select:none}
 @media (prefers-reduced-motion:reduce){.rch *{animation:none!important;transition:none!important}}
 `;
 
 export interface ColdEmailCrowdHeroProps {
   brand?: string;
   data?: Reach[];
+  embedded?: boolean;
   className?: string;
-  variant?: "full" | "box";
-  showNav?: boolean;
-  isDark?: boolean;
-  eyebrow?: string;
-  headlineStart?: string;
-  headlineMid?: string;
-  headlineEmphasis?: string;
-  lead?: string;
-  primaryCtaLabel?: string;
-  onPrimaryCta?: () => void;
-  secondaryCtaLabel?: string;
-  onSecondaryCta?: () => void;
 }
 
 export function ColdEmailCrowdHero({
-  brand = "Axia Kairos",
-  data = AXIA_SIGNAL_DATA,
+  brand = "AXIA KAIROS®",
+  data = AXIA_CAPABILITY_SIGNALS,
+  embedded = false,
   className = "",
-  variant = "full",
-  showNav = false,
-  isDark = false,
-  eyebrow = "Enterprise Signal Intelligence",
-  headlineStart = "Smart strategy",
-  headlineMid = "that",
-  headlineEmphasis = "drives action.",
-  lead,
-  primaryCtaLabel = "Talk to our experts",
-  onPrimaryCta,
-  secondaryCtaLabel = "Explore our services",
-  onSecondaryCta,
 }: ColdEmailCrowdHeroProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const isBox = variant === "box";
-
-  const displayLead =
-    lead ??
-    `${brand} monitors operational signals across your SAP and cloud estate, pinpoints transformation windows, and delivers zero-downtime execution.`;
-
-  const isBrandAxia = brand.toLowerCase().includes("axia");
+  const grainId = `rch-n-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
 
   useEffect(() => {
-    const root = ref.current;
-    if (!root) return undefined;
+    const root = ref.current!;
     const $ = (s: string) => root.querySelector(s) as HTMLElement | null;
-    const frozen = !!navigator.webdriver || matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const A: typeof animate | null = frozen ? null : animate;
-    let seed = frozen ? 11 : (Math.random() * 1e9) | 0;
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const A: typeof animate | null = reducedMotion ? null : animate;
+    let seed = reducedMotion ? 11 : (Math.random() * 1e9) | 0;
     const rnd = () => {
       seed = (seed + 0x6d2b79f5) | 0;
       let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
       t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
       return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
     };
-    const ease = (k: number) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+    const ease = (k: number) =>
+      k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
 
-    const fx = $(".fx") as HTMLCanvasElement | null;
-    const g = fx?.getContext("2d");
-    if (!fx || !g) return undefined;
+    const fx = $(".fx") as HTMLCanvasElement;
+    const g = fx.getContext("2d")!;
     const dpr = Math.min(devicePixelRatio || 1, 2);
-    let W = root.clientWidth;
-    let H = root.clientHeight;
-    let K = isBox ? Math.min(1, Math.max(0.62, H / 680)) : 1;
+    let W = root.clientWidth || 720;
+    let H = root.clientHeight || (embedded ? 460 : 900);
+
+    const metrics = () => {
+      if (embedded) {
+        const by = Math.round(28 + 26);
+        const top = Math.round(H * 0.44);
+        const bh = Math.max(180, H - top);
+        const scale = Math.max(0.62, Math.min(0.95, H / 480));
+        return { by, top, bh, scale };
+      }
+      return { by: 444, top: 540, bh: 360, scale: 1 };
+    };
+
     const size = () => {
-      W = root.clientWidth;
-      H = root.clientHeight;
-      K = isBox ? Math.min(1, Math.max(0.62, H / 680)) : 1;
+      W = root.clientWidth || 720;
+      H = root.clientHeight || (embedded ? 460 : 900);
       fx.width = W * dpr;
       fx.height = H * dpr;
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -262,28 +224,28 @@ export function ColdEmailCrowdHero({
     const ro = new ResizeObserver(size);
     ro.observe(root);
 
-    /* the accent comes from the theme, so the beams match the background */
     const AC = getComputedStyle(root).getPropertyValue("--ac").trim() || "7,59,58";
     const COL = `rgb(${AC})`;
     const al = (o: number) => `rgba(${AC},${o})`;
-    const Y = () =>
-      isBox
-        ? { BY: 54, TOP: H * 0.4, BH: H * 0.6 }
-        : { BY: 444, TOP: 540, BH: 360 };
 
-    /* the crowd: people nobody has a reason to contact stay faded; farther away = lighter */
     const crowd = $(".crowd")!;
     const P: any[] = [];
     crowd.innerHTML = "";
+
     const fade = (p: any) =>
-      `blur(${Math.max(0, (74 - p.t) * 0.045).toFixed(2)}px) contrast(${(0.36 + 0.3 * p.depth).toFixed(2)}) brightness(${(1 / (0.68 + 0.15 * p.depth)).toFixed(2)})`;
+      `blur(${Math.max(0, (74 - p.t) * 0.04).toFixed(2)}px) contrast(${(
+        0.38 +
+        0.3 * p.depth
+      ).toFixed(2)}) brightness(${(1 / (0.7 + 0.14 * p.depth)).toFixed(2)})`;
+
     function place(p: any, anywhere: boolean) {
+      const { scale } = metrics();
       p.t = 31 + rnd() * 54;
       p.depth = (p.t - 31) / 54;
-      p.w = (146 + (p.t - 31.8) * 2.62) * K;
+      p.w = (132 + (p.t - 31.8) * 2.15) * scale;
       p.h = p.w * 1.35;
       p.dir = rnd() < 0.5 ? 1 : -1;
-      p.speed = 108 / (12 + rnd() * 26);
+      p.speed = 108 / (13 + rnd() * 25);
       p.x = anywhere ? -4 + rnd() * 108 : p.dir > 0 ? -10 : 110;
       p.v = 1;
       p.state = "walk";
@@ -293,12 +255,16 @@ export function ColdEmailCrowdHero({
       p.bob = 0;
       p.px = (p.x / 100) * W;
       p.el.className = "pw";
-      p.el.style.cssText = `top:${p.t.toFixed(2)}%;width:${p.w.toFixed(1)}px;height:${p.h.toFixed(1)}px;z-index:${p.t | 0}`;
+      p.el.style.cssText = `top:${p.t.toFixed(2)}%;width:${p.w.toFixed(1)}px;height:${p.h.toFixed(
+        1
+      )}px;z-index:${p.t | 0}`;
       p.img.src = PEEPS[(rnd() * PEEPS.length) | 0];
       p.img.style.filter = fade(p);
       p.img.style.transform = `scaleX(${p.dir})`;
     }
-    for (let i = 0; i < 42; i++) {
+
+    const crowdCount = embedded ? 30 : 42;
+    for (let i = 0; i < crowdCount; i++) {
       const el = document.createElement("div");
       el.innerHTML =
         '<div class="pe"><div class="hp"><img alt="" draggable="false" decoding="async"><i class="ok"><svg viewBox="0 0 24 24"><path fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></div></div>';
@@ -312,24 +278,27 @@ export function ColdEmailCrowdHero({
       place(p, true);
       P.push(p);
     }
+
     const head = (p: any) => {
-      const { TOP, BH } = Y();
-      return [p.px, TOP + (BH * p.t) / 100 - p.h / 2 + p.h * 0.3 + p.bob];
+      const { top, bh } = metrics();
+      return [p.px, top + (bh * p.t) / 100 - p.h / 2 + p.h * 0.3 + p.bob];
     };
 
-    /* three reaches can be in the air at once */
-    const S: any[] = [0, 1, 2].map(() => {
+    /* active dispatches */
+    const S: any[] = [0, 1].map(() => {
       const tip = document.createElement("div");
       tip.className = "tip";
       tip.innerHTML = '<div class="cen"><div class="tbox"></div></div>';
       root.appendChild(tip);
       return { tip, box: tip.querySelector(".tbox"), p: null };
     });
+
     const btile = $(".btile")!;
     const cbox = $(".cbox")!;
     const clab = $(".cbox .lab")!;
     const ctxt = $(".cbox .txt")!;
     let comp: any = null;
+
     const pop = (el: HTMLElement, on: boolean) => {
       if (A) {
         A(
@@ -342,14 +311,15 @@ export function ColdEmailCrowdHero({
         el.style.opacity = on ? "1" : "0";
       }
     };
+
     const flip = (s: any) => {
       const d = s.d;
       const set = () => {
         s.box.className = "tbox reply";
-        s.box.innerHTML = `<span class="tg ${d.rc}">${d.rtag}</span>“${d.reply}”`;
+        s.box.innerHTML = `<span class="tg ${d.rc}">${d.rtag}</span>${d.reply}`;
       };
       if (A) {
-        (A(s.box, { rotateX: [0, 90] }, { duration: 0.14, ease: "easeIn" }) as any).then(() => {
+        A(s.box, { rotateX: [0, 90] }, { duration: 0.14, ease: "easeIn" }).then(() => {
           set();
           A(s.box, { rotateX: [-90, 0] }, { type: "spring", stiffness: 480, damping: 20 });
         });
@@ -357,14 +327,15 @@ export function ColdEmailCrowdHero({
         set();
       }
     };
+
     const hop = (p: any) => {
-      if (A) A(p.hp, { y: [0, -26, 0], scale: [1, 1.06, 1] }, { duration: 0.6, ease: [0.3, 0, 0.3, 1] });
+      if (A) A(p.hp, { y: [0, -22, 0], scale: [1, 1.06, 1] }, { duration: 0.6, ease: [0.3, 0, 0.3, 1] });
     };
     const bump = (k: number) => {
       if (A) A(btile, { scale: [1, k, 1] }, { duration: 0.45, ease: [0.3, 0, 0.2, 1] });
     };
     const hit = (c: string) => {
-      if (frozen) return;
+      if (reducedMotion || embedded) return;
       const e = $("." + c);
       if (!e) return;
       e.classList.remove("hit");
@@ -374,20 +345,22 @@ export function ColdEmailCrowdHero({
 
     let side = 1;
     let di = 0;
-    let nextAt = 0.6;
+    let nextAt = 0.35;
+
     function pick() {
       const act = S.filter((s) => s.p).map((s) => s.p.px);
       const cx = W / 2;
+      const minGap = Math.max(240, W * 0.34);
       const ok = (p: any) => {
-        if (p.state !== "walk" || p.reached || p.t < 47) return false;
-        const f = p.px + ((p.dir * p.speed) / 100) * W * 2.4;
+        if (p.state !== "walk" || p.reached || p.t < 46) return false;
+        const f = p.px + ((p.dir * p.speed) / 100) * W * 2.1;
         return (
-          p.px > W * 0.13 &&
-          p.px < W * 0.87 &&
-          f > W * 0.1 &&
-          f < W * 0.9 &&
-          Math.abs(p.px - cx) > 120 &&
-          act.every((a) => Math.abs(a - p.px) > 400)
+          p.px > W * 0.18 &&
+          p.px < W * 0.82 &&
+          f > W * 0.12 &&
+          f < W * 0.88 &&
+          Math.abs(p.px - cx) > 70 &&
+          act.every((a) => Math.abs(a - p.px) > minGap)
         );
       };
       let c = P.filter(ok);
@@ -397,10 +370,11 @@ export function ColdEmailCrowdHero({
       side = -side;
       return c[(rnd() * c.length) | 0];
     }
+
     function start(now: number) {
       const s = S.find((s) => !s.p);
       if (!s) {
-        nextAt = now + 0.2;
+        nextAt = now + 0.25;
         return;
       }
       const p = pick();
@@ -413,12 +387,13 @@ export function ColdEmailCrowdHero({
       s.t0 = now;
       s.st = 0;
       s.ly = 0;
-      nextAt = now + 2.4;
+      nextAt = now + 2.5;
       p.state = "locked";
       p.el.style.zIndex = 200;
       p.img.style.filter = "none";
       p.img.style.transform = `scaleX(${p.dir}) scale(1.07)`;
     }
+
     const envelope = (x: number, y: number, rot: number, sc: number) => {
       g.save();
       g.translate(x, y);
@@ -433,23 +408,23 @@ export function ColdEmailCrowdHero({
       g.lineWidth = 2;
       g.lineJoin = "round";
       g.beginPath();
-      g.roundRect(-15, -10.5, 30, 21, 4);
+      g.roundRect(-14, -9.5, 28, 19, 4);
       g.fill();
       g.shadowBlur = 0;
       g.stroke();
       g.beginPath();
-      g.moveTo(-12.5, -7.5);
-      g.lineTo(0, 2.5);
-      g.lineTo(12.5, -7.5);
+      g.moveTo(-11.5, -6.5);
+      g.lineTo(0, 2.2);
+      g.lineTo(11.5, -6.5);
       g.stroke();
       g.restore();
     };
 
     function drawReach(s: any, a: number, now: number, hx: number, hy: number) {
-      const { BY } = Y();
       const p = s.p;
-      const P0 = [W / 2, BY];
-      const P1 = [(P0[0] + hx) / 2, Math.min(BY, hy) - (26 + Math.abs(hx - P0[0]) * 0.07)];
+      const { by } = metrics();
+      const P0 = [W / 2, by];
+      const P1 = [(P0[0] + hx) / 2, Math.min(by, hy) - (18 + Math.abs(hx - P0[0]) * 0.06)];
       const B = (u: number) => {
         const v = 1 - u;
         return [
@@ -479,7 +454,7 @@ export function ColdEmailCrowdHero({
         g.lineWidth = 2;
         g.setLineDash([R * 0.5, R * 0.285]);
         g.beginPath();
-        g.arc(0, 0, R * (2.2 - 1.2 * e), 0, 6.2832);
+        g.arc(0, 0, R * (2.1 - 1.1 * e), 0, 6.2832);
         g.stroke();
         g.restore();
       }
@@ -508,10 +483,10 @@ export function ColdEmailCrowdHero({
           if (u1 <= 0) break;
           const f = 1 - i / 14;
           g.globalAlpha = f * 0.22;
-          g.lineWidth = 16 * f;
+          g.lineWidth = 14 * f;
           seg(Math.max(0, u0), u1, 3);
           g.globalAlpha = f * 0.95;
-          g.lineWidth = 6 * f + 1;
+          g.lineWidth = 5 * f + 1;
           seg(Math.max(0, u0), u1, 3);
         }
         g.restore();
@@ -538,7 +513,7 @@ export function ColdEmailCrowdHero({
         for (let i = 0; i < 10; i++) {
           const an = (i / 10) * 6.2832 + s.t0;
           const r0 = p.w * 0.3 + e * p.w * 0.22;
-          const r1 = r0 + 12 * (1 - k);
+          const r1 = r0 + 11 * (1 - k);
           g.beginPath();
           g.moveTo(hx + Math.cos(an) * r0, hy + Math.sin(an) * r0);
           g.lineTo(hx + Math.cos(an) * r1, hy + Math.sin(an) * r1);
@@ -563,12 +538,12 @@ export function ColdEmailCrowdHero({
         g.shadowBlur = 12;
         g.fillStyle = COL;
         g.beginPath();
-        g.arc(q[0], q[1], 6, 0, 6.2832);
+        g.arc(q[0], q[1], 5.5, 0, 6.2832);
         g.fill();
         g.shadowBlur = 0;
         g.fillStyle = "#fff";
         g.beginPath();
-        g.arc(q[0], q[1], 2.4, 0, 6.2832);
+        g.arc(q[0], q[1], 2.2, 0, 6.2832);
         g.fill();
         g.restore();
       }
@@ -579,7 +554,8 @@ export function ColdEmailCrowdHero({
     const onMove = (e: PointerEvent) => {
       tmx = (e.clientX - root.getBoundingClientRect().left) / W - 0.5;
     };
-    window.addEventListener("pointermove", onMove);
+    addEventListener("pointermove", onMove);
+
     function tick(now: number, dt: number, draw: boolean) {
       mx += (tmx - mx) * Math.min(1, dt * 4);
       for (const p of P) {
@@ -591,23 +567,26 @@ export function ColdEmailCrowdHero({
         p.bob = -Math.abs(s) * (1.5 + 2.5 * p.depth) * p.v;
         p.px = (p.x / 100) * W - mx * p.depth * W * 0.02;
         if (draw) {
-          p.pe.style.transform = `translate3d(${(p.px - p.w / 2).toFixed(1)}px,${(-p.h / 2 + p.bob).toFixed(1)}px,0) rotate(${(s * 0.7 * p.v).toFixed(2)}deg)`;
+          p.pe.style.transform = `translate3d(${(p.px - p.w / 2).toFixed(1)}px,${(
+            -p.h / 2 +
+            p.bob
+          ).toFixed(1)}px,0) rotate(${(s * 0.7 * p.v).toFixed(2)}deg)`;
         }
       }
       if (now >= nextAt) start(now);
-      if (draw) g!.clearRect(0, 0, W, H);
+      if (draw) g.clearRect(0, 0, W, H);
       for (const s of S) {
         if (!s.p) continue;
         const a = now - s.t0;
         const p = s.p;
         const d = s.d;
-        if (s.st < 1 && a >= 0.9) {
+        if (s.st < 1 && a >= 0.8) {
           s.st = 1;
           s.box.className = "tbox";
           s.box.innerHTML = `<span class="tg ${d.tc}">${d.tag}</span>${d.signal}`;
           pop(s.box, true);
         }
-        if (s.st < 2 && a >= 1.8) {
+        if (s.st < 2 && a >= 1.7) {
           s.st = 2;
           comp = { d, t0: now, n: -1 };
           clab.textContent = d.lab;
@@ -655,15 +634,16 @@ export function ColdEmailCrowdHero({
         if (draw) {
           const [hx, hy] = head(p);
           s.hx = hx;
-          s.ty = hy - p.h * 0.21 - 14;
+          const clampedBubbleX = Math.max(150, Math.min(W - 150, hx));
+          s.ty = hy - p.h * 0.21 - 12;
           let lift = 0;
           for (const o of S) {
-            if (o !== s && o.p && o.t0 < s.t0 && Math.abs(o.hx - hx) < 350 && Math.abs(o.ty - s.ty) < 46) {
-              lift = -46;
+            if (o !== s && o.p && o.t0 < s.t0 && Math.abs(o.hx - hx) < 340 && Math.abs(o.ty - s.ty) < 44) {
+              lift = -44;
             }
           }
           s.ly += (lift - s.ly) * Math.min(1, dt * 8);
-          s.tip.style.transform = `translate(${hx.toFixed(1)}px,${(s.ty + s.ly).toFixed(1)}px)`;
+          s.tip.style.transform = `translate(${clampedBubbleX.toFixed(1)}px,${(s.ty + s.ly).toFixed(1)}px)`;
           drawReach(s, a, now, hx, hy);
         }
       }
@@ -678,33 +658,28 @@ export function ColdEmailCrowdHero({
     }
 
     let raf = 0;
-    if (frozen) {
+    if (reducedMotion) {
       let i = 0;
       for (; i < 1500; i++) {
         tick(i / 60, 1 / 60, false);
-        if (i > 420 && S.filter((s) => s.p).length > 1 && S.some((s) => s.p && i / 60 - s.t0 > 3.32 && i / 60 - s.t0 < 3.4)) break;
+        if (i > 420 && S.some((s) => s.p && i / 60 - s.t0 > 3.32 && i / 60 - s.t0 < 3.4)) break;
       }
       tick(i / 60, 0, true);
-      $(".p1")?.classList.add("lit");
     } else {
-      const words = root.querySelectorAll("h1 .w");
-      const meta = root.querySelectorAll(".kick,.lead,.ctas");
-      if (words.length) {
+      if (!embedded) {
         animate(
-          words,
+          root.querySelectorAll("h1 .w"),
           { opacity: [0, 1], y: [28, 0], filter: ["blur(10px)", "blur(0px)"] },
           { duration: 0.9, ease: [0.2, 0.7, 0.2, 1], delay: stagger(0.08) }
         );
-      }
-      if (meta.length) {
         animate(
-          meta,
+          root.querySelectorAll(".kick,.lead,.ctas"),
           { opacity: [0, 1], y: [16, 0] },
           { duration: 0.8, ease: [0.2, 0.7, 0.2, 1], delay: stagger(0.1, { startDelay: 0.25 }) }
         );
       }
-      animate(btile, { scale: [0, 1] }, { type: "spring", stiffness: 300, damping: 16, delay: isBox ? 0.15 : 0.6 });
-      animate(crowd, { opacity: [0, 1] }, { duration: 0.9 });
+      animate(btile, { scale: [0, 1] }, { type: "spring", stiffness: 300, damping: 16, delay: 0.15 });
+      animate(crowd, { opacity: [0, 1] }, { duration: 0.7 });
       let last = performance.now();
       let now = 0;
       const loop = (ms: number) => {
@@ -720,26 +695,14 @@ export function ColdEmailCrowdHero({
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
-      window.removeEventListener("pointermove", onMove);
+      removeEventListener("pointermove", onMove);
       S.forEach((s) => s.tip.remove());
       crowd.innerHTML = "";
     };
-  }, [data, isDark, isBox]);
-
-  const renderWords = (text: string) =>
-    text.split(" ").map((word, idx, arr) => (
-      <React.Fragment key={`${word}-${idx}`}>
-        <span className="w">{word}</span>
-        {idx < arr.length - 1 ? " " : ""}
-      </React.Fragment>
-    ));
+  }, [data, embedded]);
 
   return (
-    <section
-      ref={ref}
-      aria-label={`${brand} ${eyebrow}`}
-      className={`rch ${!showNav || isBox ? "no-nav" : ""} ${isBox ? "rch-box" : ""} ${isDark ? "rch-dark" : ""} ${className}`}
-    >
+    <div ref={ref} className={`rch ${embedded ? "rch-embedded" : "rch-full"} ${className}`}>
       <style>{CSS}</style>
       <div className="bg" aria-hidden="true">
         <i className="b1" />
@@ -748,74 +711,58 @@ export function ColdEmailCrowdHero({
         <i className="b4" />
         <div className="dome" />
         <svg className="grain">
-          <filter id="rch-n">
+          <filter id={grainId}>
             <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves={2} stitchTiles="stitch" />
             <feColorMatrix type="saturate" values="0" />
           </filter>
-          <rect width="100%" height="100%" filter="url(#rch-n)" />
+          <rect width="100%" height="100%" filter={`url(#${grainId})`} />
         </svg>
       </div>
 
-      {showNav && !isBox && (
-        <header className="nav">
-          <div className="in">
-            <a className="brand" href="#heroSection">
-              <img src={LOGO} alt="" />
-              {brand}
-            </a>
-            <nav className="links">
-              <a href="#aboutUsBanner">Who we are</a>
-              <a href="#split">Services</a>
-              <a href="#horizontalStage">Work</a>
-              <a href="#faqSection">FAQ</a>
-            </nav>
-            <div className="acts">
-              <button type="button" className="btn pri" onClick={onPrimaryCta}>
-                {primaryCtaLabel}
-              </button>
+      {!embedded && (
+        <>
+          <header className="nav">
+            <div className="in">
+              <a className="brand" href="#">
+                <img src={LOGO} alt="" />
+                {brand}
+              </a>
+              <nav className="links">
+                <a href="#">Signals</a>
+                <a href="#">Workflows</a>
+                <a href="#">Agents</a>
+                <a href="#">Enterprise</a>
+              </nav>
+              <div className="acts">
+                <a className="btn ghost" href="#">Sign in</a>
+                <a className="btn pri" href="#">Start free</a>
+              </div>
             </div>
-          </div>
-        </header>
+          </header>
+          <main className="hero">
+            <span className="kick"><i />Signal-led orchestration</span>
+            <h1>
+              <span className="ph p1"><span className="w">Autonomous</span> <span className="w">agents</span></span>{" "}
+              <span className="w">that</span>{" "}
+              <span className="ph p2"><em><span className="w">deliver</span> <span className="w">outcomes.</span></em></span>
+            </h1>
+            <p className="lead">
+              {brand} monitors enterprise signals across SAP, cloud, and knowledge bases to automate operational resolution.
+            </p>
+          </main>
+        </>
       )}
 
-      {!isBox && (
-        <div className="hero">
-          <span className="kick">
-            <i />
-            {eyebrow}
-          </span>
-          <h1>
-            <span className="ph p1">{renderWords(headlineStart)}</span>{" "}
-            {renderWords(headlineMid)}{" "}
-            <span className="ph p2">
-              <em>{renderWords(headlineEmphasis)}</em>
-            </span>
-          </h1>
-          <p className="lead">{displayLead}</p>
-          <div className="ctas">
-            <button type="button" className="btn pri" onClick={onPrimaryCta}>
-              {primaryCtaLabel}
-            </button>
-            <button type="button" className="btn" onClick={onSecondaryCta}>
-              {secondaryCtaLabel}
-            </button>
-          </div>
-        </div>
-      )}
+      {embedded && <span className="watermark">{brand}</span>}
 
       <div className="crowd" aria-hidden="true" />
       <canvas className="fx" aria-hidden="true" />
       <div className="beacon" aria-hidden="true">
         <div className="btile">
-          {isBrandAxia ? (
-            <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true">
-              <path d="M12 3.5 21 19.5H3L12 3.5Z" />
-              <path d="M12 10.5v4.5" strokeLinecap="round" />
-              <circle cx="12" cy="18.2" r="0.4" fill="#ffffff" />
-            </svg>
-          ) : (
-            <img src={MARK} alt="" />
-          )}
+          AXIA KAIROS
+          <sup style={{ fontSize: "0.65em", marginLeft: "2px", fontWeight: 700 }}>
+            ®
+          </sup>
         </div>
       </div>
       <div className="compose" aria-hidden="true">
@@ -827,7 +774,7 @@ export function ColdEmailCrowdHero({
           </div>
         </div>
       </div>
-    </section>
+    </div>
   );
 }
 

@@ -138,7 +138,7 @@ export const HandoffForm: React.FC<HandoffFormProps> = ({ data, onSubmitted }) =
             DIRECT ADVISORY HANDOFF
           </span>
           <h4 className="font-serif text-sm sm:text-base font-bold text-slate-900">
-            Connect with an Axia Kairos Principal Advisor
+            Connect with an Axia Kairos® Principal Advisor
           </h4>
         </div>
         <button
@@ -286,7 +286,7 @@ export const HandoffForm: React.FC<HandoffFormProps> = ({ data, onSubmitted }) =
             className="mt-0.5 rounded border-slate-300 text-cyan-600"
           />
           <span>
-            I agree to have an Axia Kairos advisor contact me regarding this inquiry in accordance with the{' '}
+            I agree to have an Axia Kairos® advisor contact me regarding this inquiry in accordance with the{' '}
             <span className="underline">Privacy Policy</span>. <span className="text-red-500">*</span>
           </span>
         </label>

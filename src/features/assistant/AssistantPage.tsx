@@ -57,16 +57,16 @@ export const AssistantPage: React.FC = () => {
 
         {/* ================= LEFT PANEL (Matches attached reference exactly) ================= */}
         <div className="hidden lg:flex lg:w-[44%] xl:w-[42%] flex-col justify-start p-8 xl:p-10 relative z-10 text-white select-text">
-          {/* Stacked AXIA KAIROS Logo */}
+          {/* Stacked AXIA KAIROS® Logo */}
           <Link to="/" className="flex flex-col select-none mb-6 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8FB2F2] rounded-sm inline-block w-fit">
             <div className="flex items-start">
               <span className="font-sans font-black text-[27px] xl:text-[29px] tracking-tight text-white leading-none group-hover:text-blue-200 transition-colors">
-                AXIA
+                AXIA<sup className="ml-0.5 text-[10px] font-bold align-super">®</sup>
               </span>
               
             </div>
             <span className="font-sans font-bold text-[19px] xl:text-[21px] tracking-[0.06em] text-[#afcaea] mt-1 leading-none">
-              KAIROS
+              KAIROS<sup className="ml-0.5 text-[9px] font-bold align-super">®</sup>
             </span>
           </Link>
 

@@ -1,6 +1,7 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
 import { PendulumWipeHero } from "./ui/pendulum-wipe-hero";
-import { MILESTONES } from "../data/milestones";
+import { useCMS } from "../lib/cmsStore";
 
 /*
  * Design-canvas band, styled in the hero's deep-teal surface:
@@ -47,11 +48,17 @@ interface DesignCanvasSectionProps {
 export const DesignCanvasSection: React.FC<DesignCanvasSectionProps> = ({
   isLayered = true,
 }) => {
+  const navigate = useNavigate();
+  const cms = useCMS();
+  const ac = cms.homePage.aboutUsCanvas;
+  const js = cms.homePage.journeySection;
+  const milestones = js.milestones;
+
   return (
     <section
       id="aiEnterpriseDelivery"
       aria-label="From SAP roadmap to working AI in production"
-      className={`relative z-20 w-full overflow-x-clip bg-[var(--hero-surface)] pt-20 text-white transition-all duration-700 sm:pt-24 ${
+      className={`relative z-20 w-full overflow-x-clip bg-[var(--hero-surface)] pt-20 text-white transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[transform,opacity] sm:pt-24 ${
         isLayered
           ? "pointer-events-auto translate-y-0 opacity-100"
           : "pointer-events-none translate-y-6 opacity-0"
@@ -63,11 +70,24 @@ export const DesignCanvasSection: React.FC<DesignCanvasSectionProps> = ({
         className="relative mx-auto w-full border-x border-dashed md:w-[86%] lg:w-[78%] max-w-[1140px]"
         style={{ borderColor: GUIDE }}
       >
-        {/* Top band: Left = About Company (2 paragraphs + metrics) | Right = PendulumWipeHero Box */}
-        <div className="relative px-5 pb-12 pt-10 sm:px-8 sm:pb-16 sm:pt-14">
+        {/* Top band: Centered About Us header + Left About Copy & Right PendulumWipeHero Box */}
+        <div className="relative px-5 pb-12 pt-8 sm:px-8 sm:pb-16 sm:pt-10">
           <Rule edge="top" />
           <CoordPill label="-1" className="-left-[13px] -top-[7px]" />
           <CoordPill label="-1" className="-right-[13px] -top-[7px]" />
+
+          {/* Centered Title Band matching Our Journey & Milestones */}
+          <div className="mx-auto mb-10 max-w-[52ch] pt-4 text-center sm:mb-12">
+            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/55 sm:text-[11px]">
+              {ac.eyebrow}
+            </p>
+            <h2 className="mt-2.5 text-[24px] font-extrabold uppercase leading-[1.04] tracking-[-0.02em] text-white sm:text-[32px]">
+              {ac.title}
+            </h2>
+            <p className="mx-auto mt-2.5 max-w-[46ch] text-[13px] leading-[1.55] text-white/60 sm:text-[14.5px]">
+              {ac.subtitle}
+            </p>
+          </div>
 
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
             {/* Left Column: Eyebrow + Two Paragraphs About Company + Key Highlights */}
@@ -75,54 +95,41 @@ export const DesignCanvasSection: React.FC<DesignCanvasSectionProps> = ({
               <div>
                 <span className="inline-flex items-center gap-2 rounded-[4px] border border-white/15 bg-white/[0.06] px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#20E0D0]">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#20E0D0]" aria-hidden="true" />
-                  // AI-powered enterprise delivery
+                  {ac.badgeLabel}
                 </span>
 
-                <h2 className="mt-5 text-[28px] font-bold leading-[1.12] tracking-[-0.025em] text-white sm:text-[34px] lg:text-[38px]">
-                  From SAP roadmap to working AI in{" "}
-                  <span className="text-white/45">production.</span>
-                </h2>
+                <h3 className="mt-5 text-[28px] font-bold leading-[1.12] tracking-[-0.025em] text-white sm:text-[34px] lg:text-[38px]">
+                  {ac.leftHeading}
+                  <span className="text-white/45">{ac.leftHighlight}</span>
+                </h3>
 
                 <div className="mt-5 space-y-4 text-[14.5px] leading-[1.65] text-white/75 sm:text-[15.5px]">
-                  <p>
-                    Axia Kairos is a global management consulting firm helping organizations
-                    achieve enterprise modernization through SAP, cloud, data transformation,
-                    and more.
-                  </p>
-                  <p>
-                    With expertise across industries and markets, we simplify complexity,
-                    enhance performance, and deliver measurable outcomes, enabling clients to
-                    move from transformation vision to execution seamlessly.
-                  </p>
+                  <p>{ac.paragraph1}</p>
+                  <p>{ac.paragraph2}</p>
                 </div>
               </div>
 
-              {/* Three-Column Key Delivery Strip matching reference layout */}
+              {/* Dynamic Multi-Column Key Delivery Strip */}
               <div className="grid grid-cols-3 border-t border-white/15 pt-5">
-                <div className="pr-3">
-                  <p className="text-[20px] font-bold tracking-[-0.02em] text-white sm:text-[22px]">
-                    33+ rollouts
-                  </p>
-                  <p className="mt-1 text-[11px] leading-[1.45] text-white/55">
-                    SAP S/4HANA, BTP &amp; cloud enterprise transformations
-                  </p>
-                </div>
-                <div className="border-l border-white/15 px-3">
-                  <p className="text-[20px] font-bold tracking-[-0.02em] text-white sm:text-[22px]">
-                    99.9% SLA
-                  </p>
-                  <p className="mt-1 text-[11px] leading-[1.45] text-white/55">
-                    Zero-downtime cutovers &amp; 24/7 managed AIOps
-                  </p>
-                </div>
-                <div className="border-l border-white/15 pl-3">
-                  <p className="text-[20px] font-bold tracking-[-0.02em] text-white sm:text-[22px]">
-                    4 hubs
-                  </p>
-                  <p className="mt-1 text-[11px] leading-[1.45] text-white/55">
-                    Global delivery across India, USA, Canada &amp; UAE
-                  </p>
-                </div>
+                {ac.stats.map((st, idx) => (
+                  <div
+                    key={idx}
+                    className={
+                      idx === 0
+                        ? "pr-3"
+                        : idx === ac.stats.length - 1
+                        ? "border-l border-white/15 pl-3"
+                        : "border-l border-white/15 px-3"
+                    }
+                  >
+                    <p className="text-[20px] font-bold tracking-[-0.02em] text-white sm:text-[22px]">
+                      {st.value}
+                    </p>
+                    <p className="mt-1 text-[11px] leading-[1.45] text-white/55">
+                      {st.description}
+                    </p>
+                  </div>
+                ))}
               </div>
             </div>
 
@@ -131,30 +138,14 @@ export const DesignCanvasSection: React.FC<DesignCanvasSectionProps> = ({
               <div className="overflow-hidden rounded-[16px] border border-white/15 shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
                 <PendulumWipeHero
                   height={480}
-                  brand="AXIA KAIROS"
-                  links={[
-                    { label: "SAP", href: "#split" },
-                    { label: "Cloud", href: "#split" },
-                    { label: "AI", href: "#split" },
-                    { label: "Journey", href: "#ourJourney" },
-                  ]}
-                  questions={[
-                    "LEGACY\nSILOS?",
-                    "MANUAL\nWORKFLOWS?",
-                    "SLOW\nCUTOVERS?",
-                  ]}
-                  answers={[
-                    "CLEAN\nCORE.",
-                    "AGENTIC\nAI.",
-                    "BUILT TO\nSCALE.",
-                  ]}
-                  tagline="Built by enterprise architects, for enterprise operators."
-                  ctaLabel="Explore Axia Kairos"
+                  brand={ac.pendulum.brand}
+                  links={ac.pendulum.links}
+                  questions={ac.pendulum.questions}
+                  answers={ac.pendulum.answers}
+                  tagline={ac.pendulum.tagline}
+                  ctaLabel={ac.pendulum.ctaLabel}
                   ctaHref="#ourJourney"
-                  onSearch={() => {
-                    const el = document.getElementById("split");
-                    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-                  }}
+                  onSearch={() => navigate("/services")}
                 />
               </div>
             </div>
@@ -174,21 +165,20 @@ export const DesignCanvasSection: React.FC<DesignCanvasSectionProps> = ({
 
             <div className="mx-auto max-w-[52ch]">
               <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/55 sm:text-[11px]">
-                // Our journey
+                {js.eyebrow}
               </p>
               <h3 className="mt-2.5 text-[24px] font-extrabold uppercase leading-[1.04] tracking-[-0.02em] text-white sm:text-[32px]">
-                Our Journey &amp; Milestones
+                {js.heading}
               </h3>
               <p className="mx-auto mt-2.5 max-w-[46ch] text-[13px] leading-[1.55] text-white/60 sm:text-[14.5px]">
-                Every step in our journey reflects our growth as a trusted consulting
-                partner.
+                {js.subtitle}
               </p>
             </div>
           </div>
 
           {/* Flush Sticky Milestone Rows (each pins directly beneath the pinned header) */}
           <div className="relative w-full">
-            {MILESTONES.map((milestone, i) => {
+            {milestones.map((milestone, i) => {
               const index = String(i + 1).padStart(2, "0");
               const pillLabel = `(${i + 1})`;
               const upcoming = milestone.status === "upcoming";
@@ -290,14 +280,14 @@ export const DesignCanvasSection: React.FC<DesignCanvasSectionProps> = ({
             })}
 
             {/* Bottom closing rule + coordinate pills */}
-            <div className="relative h-0 w-full" style={{ zIndex: MILESTONES.length + 2 }}>
+            <div className="relative h-0 w-full" style={{ zIndex: milestones.length + 2 }}>
               <Rule edge="bottom" />
               <CoordPill
-                label={`(${MILESTONES.length + 1})`}
+                label={`(${milestones.length + 1})`}
                 className="-bottom-[7px] -left-[13px]"
               />
               <CoordPill
-                label={`(${MILESTONES.length + 1})`}
+                label={`(${milestones.length + 1})`}
                 className="-bottom-[7px] -right-[13px]"
               />
             </div>

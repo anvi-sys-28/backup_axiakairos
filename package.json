@@ -9,19 +9,30 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@radix-ui/react-separator": "^1.2.3",
+    "@radix-ui/react-slot": "^1.5.3",
+    "@xyflow/react": "^12.12.1",
+    "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "d3": "^7.9.2",
+    "framer-motion": "^15.0.2",
     "lucide-react": "^0.469.0",
     "motion": "^15.0.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-router-dom": "^6.28.1",
-    "tailwind-merge": "^2.6.0"
+    "tailwind-merge": "^2.6.0",
+    "thinking-orbs": "^0.3.2",
+    "topojson-client": "^3.1.0"
   },
   "devDependencies": {
     "@tailwindcss/container-queries": "^0.1.1",
+    "@types/d3": "^7.4.3",
     "@types/node": "^22.10.0",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
+    "@types/topojson-client": "^3.1.5",
+    "@types/topojson-specification": "^1.0.5",
     "@vitejs/plugin-react": "^4.3.4",
     "autoprefixer": "^10.4.20",
     "postcss": "^8.4.49",

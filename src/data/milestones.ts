@@ -48,7 +48,7 @@ export const MILESTONES: Milestone[] = [
     date: 'October 2025',
     title: 'Established in India',
     description:
-      'We incorporated Axia Kairos Software Solutions Pvt. Ltd. in Bangalore, establishing our formal presence in India to drive innovation and digital excellence.',
+      'We incorporated Axia Kairos® Software Solutions Pvt. Ltd. in Bangalore, establishing our formal presence in India to drive innovation and digital excellence.',
     status: 'done',
   },
   // PLACEHOLDER — uncomment and fill in once the 2026 milestone is confirmed.

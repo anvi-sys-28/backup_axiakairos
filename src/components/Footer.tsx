@@ -1,24 +1,13 @@
 import React from 'react';
 import { WordmarkRevealFooter } from './ui/wordmark-reveal-footer';
+import { useCMS } from '@/lib/cmsStore';
 import type {
-  FooterColumn,
-  FooterOffice,
   FooterSocial,
-  FooterStatus,
-  FooterNewsletter,
-  FooterLink,
 } from './ui/wordmark-reveal-footer';
 
 interface FooterProps {
   className?: string;
 }
-
-const BRAND_MARK = (
-  <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5 text-emerald-400" aria-hidden="true">
-    <path d="M12 2L2 22h20L12 2zm0 4.2L18.4 19H5.6L12 6.2z" />
-    <circle cx="12" cy="14" r="2.5" className="fill-emerald-300" />
-  </svg>
-);
 
 const FOOTER_COLUMNS: FooterColumn[] = [
   {
@@ -115,24 +104,34 @@ const FOOTER_LEGAL: FooterLink[] = [
 ];
 
 export const Footer: React.FC<FooterProps> = ({ className = '' }) => {
+  const cms = useCMS();
+  const f = cms.footer;
+
   return (
     <div className={`w-full ${className}`}>
       <WordmarkRevealFooter
-        wordmark="AXIA KAIROS"
+        wordmark={f.wordmark}
         defaultRevealed={true}
         reveal="inView"
         brand={{
-          name: 'Axia Kairos',
-          mark: BRAND_MARK,
-          blurb:
-            'AI, cloud modernization, and automation built directly on your SAP and enterprise systems. Global delivery across Canada, the USA, and India with 33+ enterprise implementations.',
+          name: f.brandName,
+          blurb: f.blurb,
         }}
-        columns={FOOTER_COLUMNS}
-        status={FOOTER_STATUS}
-        offices={FOOTER_OFFICES}
-        newsletter={FOOTER_NEWSLETTER}
+        columns={f.columns}
+        status={{ label: f.statusLabel, tone: 'ok' }}
+        offices={f.offices}
+        newsletter={{
+          placeholder: f.newsletterPlaceholder,
+          label: f.newsletterLabel,
+          buttonLabel: f.newsletterButton,
+          doneLabel: f.newsletterDoneLabel,
+          onSubscribe: async (email: string) => {
+            await new Promise((res) => setTimeout(res, 400));
+            console.log('[WordmarkRevealFooter] Subscribed email:', email);
+          },
+        }}
         socials={FOOTER_SOCIALS}
-        legal={FOOTER_LEGAL}
+        legal={f.legalLinks}
         reflection={true}
       />
     </div>

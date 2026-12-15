@@ -15,11 +15,16 @@
 :root {
   --background: #ffffff;
   --foreground: #09090b;
+  --card: #ffffff;
+  --card-foreground: #09090b;
+  --popover: #ffffff;
+  --popover-foreground: #09090b;
   --color-background: #ffffff;
   --color-foreground: #09090b;
   --muted: #f4f4f5;
   --muted-foreground: #71717a;
   --border: #e4e4e7;
+  --input: #e4e4e7;
   --primary: #073b3a;
   --primary-foreground: #ffffff;
   --destructive: #ef4444;
@@ -47,11 +52,16 @@ html[data-surface="teal"] {
 .dark {
   --background: #09090b;
   --foreground: #f4f4f5;
+  --card: #141416;
+  --card-foreground: #f4f4f5;
+  --popover: #18181b;
+  --popover-foreground: #f4f4f5;
   --color-background: #09090b;
   --color-foreground: #f4f4f5;
   --muted: #1c1c1f;
   --muted-foreground: #a1a1aa;
   --border: rgba(255, 255, 255, 0.12);
+  --input: rgba(255, 255, 255, 0.16);
   --primary: #2ff59b;
   --primary-foreground: #08120d;
   --destructive: #ef4444;
@@ -62,4 +72,61 @@ html[data-surface="teal"] {
 
 html {
   scroll-behavior: smooth;
+}
+
+@keyframes heroClientMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.hero-client-marquee {
+  display: flex;
+  width: max-content;
+  animation: heroClientMarquee 48s linear infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
+}
+
+.hero-client-marquee-wrap:hover .hero-client-marquee {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-client-marquee {
+    animation: none;
+  }
+}
+
+/* Hide scrollbars cleanly while preserving scroll interaction */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Visual blur + cool frosted blue veil when Admin editor is locked prior to "Start Edit" */
+fieldset[data-editor-locked="true"] {
+  filter: blur(4px) saturate(0.9) hue-rotate(-4deg);
+  opacity: 0.72;
+  background-color: rgba(219, 234, 254, 0.25);
+  border-radius: 14px;
+  pointer-events: none;
+  user-select: none;
+  transition: filter 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease;
+}
+
+fieldset[data-editor-locked="false"] {
+  filter: none;
+  opacity: 1;
+  transition: filter 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease;
 }

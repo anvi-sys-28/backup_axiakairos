@@ -10,11 +10,20 @@ export default {
       colors: {
         background: 'var(--background, #09090b)',
         foreground: 'var(--foreground, #f4f4f5)',
+        card: {
+          DEFAULT: 'var(--card, #ffffff)',
+          foreground: 'var(--card-foreground, #09090b)',
+        },
+        popover: {
+          DEFAULT: 'var(--popover, #ffffff)',
+          foreground: 'var(--popover-foreground, #09090b)',
+        },
         muted: {
           DEFAULT: 'var(--muted, #27272a)',
           foreground: 'var(--muted-foreground, #a1a1aa)',
         },
         border: 'var(--border, rgba(255, 255, 255, 0.12))',
+        input: 'var(--input, #e4e4e7)',
         primary: {
           DEFAULT: 'var(--primary, #2ff59b)',
           foreground: 'var(--primary-foreground, #08120d)',

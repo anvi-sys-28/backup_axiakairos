@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useCMS } from '@/lib/cmsStore';
 
 /*
  * Client testimonials band, ported from the Type One design and re-skinned to
@@ -20,7 +21,7 @@ const TESTIMONIALS: TestimonialItem[] = [
   {
     id: 1,
     quote:
-      "Axia Kairos transformed our legacy ERP workflows with zero operational downtime. Their deep SAP BTP expertise and proactive managed services allowed us to scale seamlessly across our North American hubs.",
+      "Axia Kairos® transformed our legacy ERP workflows with zero operational downtime. Their deep SAP BTP expertise and proactive managed services allowed us to scale seamlessly across our North American hubs.",
     name: "Sarah Jenkins",
     role: "VP of Enterprise Technology",
     initials: "SJ",
@@ -36,7 +37,7 @@ const TESTIMONIALS: TestimonialItem[] = [
   {
     id: 3,
     quote:
-      "From multi-cloud platform modernization to sovereign data fabric design, Axia Kairos delivered measurable business outcomes ahead of schedule. Truly a trusted partner.",
+      "From multi-cloud platform modernization to sovereign data fabric design, Axia Kairos® delivered measurable business outcomes ahead of schedule. Truly a trusted partner.",
     name: "Michael Al-Mansoor",
     role: "Head of Digital Transformation",
     initials: "MA",
@@ -50,18 +51,30 @@ interface TestimonialsSectionProps {
 export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
   id = 'testimonialsSection',
 }) => {
+  const cms = useCMS();
+  const section = cms.homePage.testimonialsSection;
+  const TESTIMONIALS = section.items.length > 0 ? section.items : [
+    {
+      id: 1,
+      quote: "Axia Kairos® transformed our legacy ERP workflows with zero operational downtime.",
+      name: "Sarah Jenkins",
+      role: "VP of Enterprise Technology",
+      initials: "SJ",
+    },
+  ];
   const [startIndex, setStartIndex] = useState(0);
 
   const handlePrev = () => {
-    setStartIndex((prev) => (prev === 0 ? TESTIMONIALS.length - 1 : prev - 1));
+    setStartIndex((prev) => (prev <= 0 ? TESTIMONIALS.length - 1 : prev - 1));
   };
 
   const handleNext = () => {
-    setStartIndex((prev) => (prev === TESTIMONIALS.length - 1 ? 0 : prev + 1));
+    setStartIndex((prev) => (prev >= TESTIMONIALS.length - 1 ? 0 : prev + 1));
   };
 
-  const visibleTestimonials = [0, 1, 2].map(
-    (offset) => TESTIMONIALS[(startIndex + offset) % TESTIMONIALS.length]
+  const count = Math.min(3, TESTIMONIALS.length);
+  const visibleTestimonials = Array.from({ length: count }, (_, offset) =>
+    TESTIMONIALS[(startIndex + offset) % TESTIMONIALS.length]
   );
 
   return (
@@ -74,10 +87,12 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
         {/* Header with carousel controls */}
         <div className="mb-10 flex flex-col justify-between gap-4 sm:mb-14 sm:flex-row sm:items-center">
           <h2 className="flex items-center gap-2.5 text-2xl font-extrabold tracking-tight sm:text-3xl lg:text-[38px]">
-            <span>2,000+ happy clients. One trusted partner</span>
-            <span className="select-none text-2xl text-amber-400 sm:text-3xl" role="img" aria-label="gold star">
-              ⭐
-            </span>
+            <span>{section.heading}</span>
+            {section.emoji && (
+              <span className="select-none text-2xl text-amber-400 sm:text-3xl" role="img" aria-label="gold star">
+                {section.emoji}
+              </span>
+            )}
           </h2>
 
           <div className="flex select-none items-center gap-2.5 self-end sm:self-auto">

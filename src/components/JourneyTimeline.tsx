@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
-import { MILESTONES, type Milestone } from '../data/milestones';
+import { type Milestone } from '../data/milestones';
+import { useCMS } from '@/lib/cmsStore';
 
 /*
  * Our Journey & Milestones.
@@ -77,6 +78,8 @@ const MilestoneCard: React.FC<{ milestone: Milestone; align: 'left' | 'right' }>
 };
 
 export const JourneyTimeline: React.FC<{ className?: string }> = ({ className = '' }) => {
+  const cms = useCMS();
+  const MILESTONES = cms.homePage.journeySection.milestones;
   const listRef = useRef<HTMLOListElement>(null);
 
   useEffect(() => {

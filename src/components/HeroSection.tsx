@@ -1,41 +1,65 @@
-import React, { useEffect, useState } from 'react';
-import { ArrowRight, BarChart3, Code2, Cpu, Layers } from 'lucide-react';
+import React, { useMemo, useState } from 'react';
+import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { GlowingSearchBar } from './GlowingSearchBar';
-import { OPERATING_IN } from './ui/flags';
-import { TypingText } from './ui/typing-text';
-import ConfluenceStreams from './ui/confluence-streams';
-import { ColdEmailCrowdHero } from './ui/cold-email-crowd-hero';
-import { CountUp } from './ui/count-up';
+import { useCMS } from '@/lib/cmsStore';
 
-const CAPABILITIES = [
-  { label: 'Strategy & Advisory', Icon: Layers },
-  { label: 'Technology Solutions', Icon: Code2 },
-  { label: 'AI & Data Intelligence', Icon: Cpu },
-  { label: 'Business Transformation', Icon: BarChart3 },
+const PILLARS = [
+  {
+    num: '01',
+    title: 'Consulting & Strategy',
+    description: 'Turn ambition into measurable outcomes.',
+    target: 'split',
+  },
+  {
+    num: '02',
+    title: 'Technology Solutions',
+    description: 'Modernise, integrate and scale with confidence.',
+    target: 'split',
+  },
+  {
+    num: '03',
+    title: 'People & Transformation',
+    description: 'Enable change that lasts.',
+    target: 'ourJourney',
+  },
 ];
 
-const METRICS = [
-  { value: 16, label: 'Years of Expertise' },
-  { value: 100, label: 'Engagements' },
-  { value: 12, label: 'Industries' },
-];
-
-// Sequential underline cycle: Strategy -> Technology -> Impact, one at a time.
-const MARKER_CYCLE_MS = 7200;
-const MARKER_SLOT_MS = MARKER_CYCLE_MS / 3;
-const HERO_LINES = [
+/* Clean, high-contrast previous enterprise client marks across 3 paginated marquee batches */
+const CLIENT_PAGES: Array<Array<{ name: string; img: string }>> = [
   [
-    { text: 'Strategy.', delay: 0 },
-    { text: 'Technology.', delay: MARKER_SLOT_MS },
+    { name: 'Chevron', img: '/logos/clients/chevron.webp' },
+    { name: 'ITC', img: '/logos/clients/itc.webp' },
+    { name: "Kellogg's", img: '/logos/clients/kelloggs.webp' },
+    { name: 'Hitachi', img: '/logos/clients/hitachi.webp' },
+    { name: 'ALDO', img: '/logos/clients/aldo.webp' },
+    { name: 'Coca-Cola', img: '/logos/clients/coca_cola.webp' },
+    { name: 'Honeywell', img: '/logos/clients/honeywell.webp' },
+    { name: 'Heineken', img: '/logos/clients/heineken.webp' },
+    { name: 'P&G', img: '/logos/clients/pg.webp' },
+    { name: 'SAP', img: '/logos/clients/sap.webp' },
   ],
-  [{ text: 'Impact.', delay: MARKER_SLOT_MS * 2 }],
-];
-
-// Mirrors the rotating hero headlines from the Type One / Type Two designs.
-const HERO_PHRASES = [
-  'Strategy that moves you forward.',
-  'Generative AI built for business.',
-  'Execution that defines excellence.',
+  [
+    { name: 'PwC', img: '/logos/clients/pwc.webp' },
+    { name: 'adidas', img: '/logos/clients/adidas.webp' },
+    { name: 'Under Armour', img: '/logos/clients/under_armour.webp' },
+    { name: 'Valvoline', img: '/logos/clients/valvoline.webp' },
+    { name: 'BP', img: '/logos/clients/bp.webp' },
+    { name: 'Ally', img: '/logos/clients/ally.webp' },
+    { name: 'Corteva', img: '/logos/clients/corteva.webp' },
+    { name: 'Lexmark', img: '/logos/clients/lexmark.webp' },
+    { name: 'Moen', img: '/logos/clients/moen.webp' },
+  ],
+  [
+    { name: 'Chedraui', img: '/logos/clients/chedraui.webp' },
+    { name: 'CMPC', img: '/logos/clients/cmpc.webp' },
+    { name: 'Johnsonville', img: '/logos/clients/johnsonville.webp' },
+    { name: 'MEI', img: '/logos/clients/mei.webp' },
+    { name: 'Novus', img: '/logos/clients/novus.webp' },
+    { name: 'Pembina', img: '/logos/clients/pembina.webp' },
+    { name: 'SAIL', img: '/logos/clients/sail.webp' },
+    { name: 'Spectra Energy', img: '/logos/clients/spectra_energy.webp' },
+    { name: 'VF Corporation', img: '/logos/clients/vf.webp' },
+  ],
 ];
 
 interface HeroSectionProps {
@@ -43,35 +67,17 @@ interface HeroSectionProps {
   onExploreServices?: () => void;
 }
 
-type ShowcaseStage = 'image' | 'lines' | 'crowd';
-
-const STAGE_DURATIONS_MS: Record<ShowcaseStage, number> = {
-  image: 5000,
-  lines: 10000,
-  crowd: 10000,
-};
-
-const NEXT_STAGE: Record<ShowcaseStage, ShowcaseStage> = {
-  image: 'lines',
-  lines: 'crowd',
-  crowd: 'image',
-};
-
 export const HeroSection: React.FC<HeroSectionProps> = ({
   onExploreWork,
   onExploreServices,
 }) => {
-  const [boxStage, setBoxStage] = useState<ShowcaseStage>('image');
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => {
-      setBoxStage((prev) => NEXT_STAGE[prev]);
-    }, STAGE_DURATIONS_MS[boxStage]);
-    return () => window.clearTimeout(timer);
-  }, [boxStage]);
+  const cms = useCMS();
+  const h = cms.homePage.heroSection;
+  const pillarsList = h.pillars.length > 0 ? h.pillars : PILLARS;
+  const [logoPage, setLogoPage] = useState(0);
 
   const handleScrollTo = (id: string) => {
-    if (id === 'split' || id === 'aiEnterpriseDelivery') {
+    if (id === 'split' || id === 'aiEnterpriseDelivery' || id === 'ourJourney') {
       const finish = (window as any).__finishStatement;
       if (finish) finish();
     }
@@ -83,299 +89,252 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     }, 60);
   };
 
+  const handlePillarClick = (target: string, index: number) => {
+    if ((index === 0 || index === 1) && onExploreServices) {
+      onExploreServices();
+      return;
+    }
+    if (index === 2 && onExploreWork) {
+      onExploreWork();
+      return;
+    }
+    handleScrollTo(target);
+  };
+
+  const prevPage = () =>
+    setLogoPage((p) => (p - 1 + CLIENT_PAGES.length) % CLIENT_PAGES.length);
+  const nextPage = () => setLogoPage((p) => (p + 1) % CLIENT_PAGES.length);
+
+  /* Rotate which client batch leads the marquee when the pager buttons are clicked */
+  const orderedClients = useMemo(() => {
+    return [
+      ...CLIENT_PAGES[logoPage],
+      ...CLIENT_PAGES[(logoPage + 1) % CLIENT_PAGES.length],
+      ...CLIENT_PAGES[(logoPage + 2) % CLIENT_PAGES.length],
+    ];
+  }, [logoPage]);
+
   return (
     <section
       id="heroSection"
       aria-label="Axia Kairos Hero"
-      className="relative w-full pt-[74px] overflow-x-clip text-white select-none"
-      style={{
-        backgroundColor: 'var(--hero-surface)',
-        backgroundImage:
-          'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0) 70%), linear-gradient(180deg, var(--hero-surface-high) 0%, var(--hero-surface) 55%, var(--hero-surface-deep) 100%)',
-        transition: 'background-color 450ms ease',
-      }}
+      className="relative flex w-full flex-col justify-between overflow-x-clip bg-white md:h-[100dvh] md:min-h-[680px]"
     >
-      {/* One-time top-to-bottom reveal animation for center dotted divider */}
-      <style>{`
-        @keyframes heroDottedDropOnce {
-          0% {
-            clip-path: inset(0 0 100% 0);
-            opacity: 0;
-          }
-          100% {
-            clip-path: inset(0 0 0% 0);
-            opacity: 0.7;
-          }
-        }
-        .hero-dotted-once {
-          opacity: 0.7;
-          animation: heroDottedDropOnce 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
+      {/* Full-Bleed Architectural Hero Stage filling remaining viewport height above bottom strips */}
+      <div className="relative flex min-h-[500px] flex-1 flex-col justify-between overflow-hidden md:min-h-0">
+        {/* Architectural Penthouse Lounge & Sunset Skyline Photo (compressed b.webp) */}
+        <img
+          src={h.backgroundImage || '/assets/b.webp'}
+          alt=""
+          aria-hidden="true"
+          decoding="async"
+          draggable={false}
+          className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-center"
+        />
 
-        /* One underline at a time: draw under Strategy, clear, then Technology, clear, then Impact. */
-        @keyframes heroMarkerCycle {
-          0% { transform: scaleX(0); transform-origin: 0 50%; opacity: 0; }
-          1% { opacity: 1; }
-          8% { transform: scaleX(1); transform-origin: 0 50%; opacity: 1; }
-          26% { transform: scaleX(1); transform-origin: 100% 50%; opacity: 1; }
-          32.5% { transform: scaleX(0); transform-origin: 100% 50%; opacity: 0; }
-          33.5% { transform: scaleX(0); transform-origin: 0 50%; opacity: 0; }
-          100% { transform: scaleX(0); transform-origin: 0 50%; opacity: 0; }
-        }
-        .hero-mark {
-          position: relative;
-          display: inline-block;
-        }
-        .hero-mark::after {
-          content: '';
-          position: absolute;
-          left: -0.03em;
-          right: -0.03em;
-          bottom: 0.02em;
-          height: 0.085em;
-          border-radius: 0.04em;
-          background: rgba(32, 224, 208, 0.5);
-          transform: scaleX(0);
-          transform-origin: 0 50%;
-          opacity: 0;
-          animation: heroMarkerCycle 7200ms cubic-bezier(0.32, 0.72, 0.28, 1) infinite;
-          animation-delay: var(--marker-delay, 0ms);
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .hero-mark::after { animation: none; transform: none; opacity: 1; }
-        }
-      `}</style>
+        {/* Subtle Contrast Gradient: keeps top-right ceiling & bottom bar rich without darkening left frosted glass */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(11, 19, 43, 0.22) 0%, rgba(11, 19, 43, 0) 24%, rgba(11, 19, 43, 0.04) 72%, rgba(10, 22, 46, 0.36) 100%)',
+          }}
+        />
 
-      {/* Subtle Matte Film Grain Overlay for Velvet / Matte Tactile Feel */}
-      <svg
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.08] mix-blend-overlay"
-      >
-        <filter id="heroMatteGrain">
-          <feTurbulence
-            type="fractalNoise"
-            baseFrequency="0.88"
-            numOctaves="3"
-            stitchTiles="stitch"
-          />
-          <feColorMatrix type="saturate" values="0" />
-        </filter>
-        <rect width="100%" height="100%" filter="url(#heroMatteGrain)" />
-      </svg>
+        {/* Diagonal Translucent Frosted Glass Overlay on Desktop matching reference */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 hidden backdrop-blur-[8px] md:block"
+          style={{
+            clipPath: 'polygon(0 0, 53.5% 0, 44% 100%, 0 100%)',
+            background:
+              'linear-gradient(125deg, rgba(255, 255, 255, 0.72) 0%, rgba(248, 250, 252, 0.58) 52%, rgba(241, 245, 249, 0.44) 100%)',
+          }}
+        />
 
-      {/* Subtle Matte Bottom Vignette */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          boxShadow: 'inset 0 -80px 120px -40px rgba(6, 30, 28, 0.5)',
-        }}
-      />
+        {/* Mobile Readable Translucent Backdrop */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/80 via-white/70 to-white/55 backdrop-blur-[6px] md:hidden"
+        />
 
-      <div className="relative z-10 max-w-[1200px] mx-auto px-6 sm:px-10 lg:px-12">
-        {/* Main Split Editorial Hero Band Matching Reference */}
-        <div className="pt-6 sm:pt-9 pb-5">
-          <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-            {/* Left Column: CONSULTING × TECHNOLOGY × AI + Strategy, Technology, Impact. + Search Bar */}
-            <div className="lg:col-span-6 pr-0 lg:pr-6 flex flex-col justify-start">
-              <div>
-                <p className="text-[11.5px] font-semibold tracking-[0.06em] uppercase text-white/88">
-                  CONSULTING × TECHNOLOGY × AI
-                </p>
-                <div className="mt-2.5 mb-5 w-8 h-[2px] bg-[#20E0D0]" aria-hidden="true" />
-
-                <h1
-                  className="font-bold tracking-[-0.025em] leading-[1.08] text-[34px] sm:text-[44px] lg:text-[47px]"
-                  style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-                >
-                  {HERO_LINES.map((line, lineIndex) => (
-                    <span
-                      key={lineIndex}
-                      className={`block text-white ${lineIndex === 0 ? 'whitespace-nowrap' : ''}`}
-                    >
-                      {line.map(({ text, delay }, i) => (
-                        <React.Fragment key={text}>
-                          {i > 0 && ' '}
-                          <span
-                            className="hero-mark"
-                            style={{ '--marker-delay': `${delay}ms` } as React.CSSProperties}
-                          >
-                            {text}
-                          </span>
-                        </React.Fragment>
-                      ))}
-                    </span>
-                  ))}
-                </h1>
-
-                {/* Terminal-typed capability line, cycling like the other hero designs */}
-                <TypingText
-                  phrases={HERO_PHRASES}
-                  className="mt-4 font-mono text-[12.5px] sm:text-[14px] leading-[1.6] tracking-[-0.01em] text-[#20E0D0]"
-                />
-              </div>
-
-              {/* Search Bar Placed Left Side Below "Impact." */}
-              <div className="mt-6">
-                <GlowingSearchBar placeholder="Search capabilities & services..." />
-              </div>
-            </div>
-
-            {/* Center Vertical Dotted Line: Drops Once from Top All the Way Down to Search Bar (70% Visible Opacity) */}
-            <div
-              aria-hidden="true"
-              className="hidden lg:flex lg:col-span-1 justify-center self-stretch py-0.5"
+        {/* Right Architectural Concrete Wall Vertical Pillars (positioned over the concrete wall) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute right-[5.5%] top-[42%] z-10 hidden -translate-y-1/2 select-none flex-col items-start gap-2.5 text-left lg:flex xl:right-[6.5%]"
+        >
+          {(h.verticalLabels.length > 0
+            ? h.verticalLabels
+            : ['INSIGHT', 'PEOPLE', 'TECHNOLOGY', 'IMPACT']
+          ).map((label) => (
+            <span
+              key={label}
+              className="text-[11px] font-medium uppercase tracking-[0.26em] text-white/75 drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]"
             >
-              <div className="relative w-[8px] h-full flex justify-center hero-dotted-once">
-                <svg
-                  className="h-full w-[6px]"
-                  preserveAspectRatio="none"
-                  viewBox="0 0 6 340"
-                  fill="none"
-                >
-                  <line
-                    x1="3"
-                    y1="0"
-                    x2="3"
-                    y2="340"
-                    stroke="rgba(255, 255, 255, 1)"
-                    strokeWidth="1.35"
-                    strokeDasharray="2.5 3.5"
-                  />
-                </svg>
-              </div>
-            </div>
+              {label}
+            </span>
+          ))}
+          <span className="mt-2.5 h-px w-8 bg-white/45" />
+        </div>
 
-            {/* Right Column: Value Proposition + Pills + Capabilities + Metrics */}
-            <div className="relative lg:col-span-5 flex flex-col justify-center items-start lg:pl-2">
-              {/* Faint concentric arcs sweeping the top-right corner */}
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 340 260"
-                className="pointer-events-none absolute -right-10 -top-24 hidden h-[240px] w-[320px] lg:block"
-                fill="none"
-                stroke="#20E0D0"
-                strokeOpacity="0.1"
-                strokeWidth="1"
-              >
-                {Array.from({ length: 9 }).map((_, i) => (
-                  <circle key={i} cx="340" cy="-20" r={90 + i * 26} />
-                ))}
-              </svg>
-              <p className="text-[16px] sm:text-[17px] leading-[1.54] text-white/90 font-normal max-w-[440px]">
-                We help businesses build, transform and scale with the right mix
-                of strategy, technology and AI.
-              </p>
-
-              {/* Two Pill CTAs */}
-              <div className="mt-5 flex flex-wrap items-center gap-3">
-                <button
-                  type="button"
-                  onClick={
-                    onExploreWork
-                      ? onExploreWork
-                      : () => handleScrollTo('horizontalStage')
-                  }
-                  className="inline-flex items-center gap-2 rounded-full bg-[#1ED196] hover:bg-[#32DF9F] text-[#042423] font-semibold text-[13px] px-5 py-2.5 transition-all active:scale-[0.98]"
-                >
-                  <span>See how we work</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={
-                    onExploreServices
-                      ? onExploreServices
-                      : () => handleScrollTo('split')
-                  }
-                  className="inline-flex items-center justify-center rounded-full border border-white/30 bg-transparent hover:bg-white/[0.08] text-white font-medium text-[13px] px-5 py-2.5 transition-all"
-                >
-                  Explore our work
-                </button>
-              </div>
-
-              {/* Capability cards: 2x2 grid on mobile and desktop */}
-              <div className="mt-6 grid w-full max-w-[470px] grid-cols-2 gap-2">
-                {CAPABILITIES.map(({ label, Icon }) => (
-                  <button
-                    key={label}
-                    type="button"
-                    onClick={() => handleScrollTo('split')}
-                    className="group flex items-center gap-2 sm:gap-3 rounded-[12px] border border-white/15 bg-white/[0.02] px-2.5 py-2.5 sm:px-3 sm:py-3 text-left transition-colors hover:border-[#20E0D0]/45 hover:bg-white/[0.06]"
-                  >
-                    <Icon className="h-5 w-5 sm:h-6 sm:w-6 shrink-0 text-[#20E0D0]" strokeWidth={1.6} />
-                    <span className="h-7 sm:h-8 w-px shrink-0 bg-white/15" aria-hidden="true" />
-                    <span className="min-w-0 flex-1 text-[11px] sm:text-[12.5px] font-semibold leading-[1.25] text-white">
-                      {label}
+        {/* Main Left Hero Copy & Search Pill centered vertically within the hero stage */}
+        <div className="relative z-10 mx-auto flex w-full max-w-[1680px] flex-1 flex-col justify-center px-6 pt-24 pb-8 sm:px-10 lg:px-14 xl:px-20">
+          <div className="max-w-[700px]">
+            {/* Eyebrow Label */}
+            <p className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10.5px] font-medium uppercase tracking-[0.26em] text-[#475569] sm:text-[11px]">
+              {(h.eyebrowItems.length > 0
+                ? h.eyebrowItems
+                : ['BUSINESS', 'TECHNOLOGY', 'PEOPLE']
+              ).map((item, idx, arr) => (
+                <React.Fragment key={`${item}-${idx}`}>
+                  <span>{item}</span>
+                  {idx < arr.length - 1 && (
+                    <span aria-hidden="true" className="text-[#94A3B8]">
+                      &middot;
                     </span>
-                    <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 text-white/70 transition-transform group-hover:translate-x-0.5" />
-                  </button>
-                ))}
-              </div>
+                  )}
+                </React.Fragment>
+              ))}
+            </p>
 
-              {/* Operating-in flags + counting metrics */}
-              <div className="mt-6 w-full max-w-[470px]">
-                {/* Numbers on top, one row of three */}
-                <div className="flex items-start">
-                  {METRICS.map(({ value, label }) => (
-                    <div key={label} className="flex-1 border-l border-white/15 pl-3">
-                      <p className="text-[24px] font-bold leading-none tracking-[-0.02em] text-white">
-                        <CountUp to={value} />+
-                      </p>
-                      <p className="mt-1.5 text-[11px] leading-tight text-white/60">{label}</p>
-                    </div>
-                  ))}
-                </div>
+            {/* Main 2-Line Headline */}
+            <h1 className="text-[clamp(2.35rem,4.1vw,4.25rem)] font-medium leading-[1.06] tracking-[-0.032em] text-[#0B132B]">
+              <span className="block">{h.headlineLine1}</span>
+              <span className="block text-[#7A889B] sm:whitespace-nowrap">
+                {h.headlineLine2}
+              </span>
+            </h1>
 
-                {/* Flags sit below the numbers */}
-                <div className="mt-5">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/45">
-                    Operating in
-                  </p>
-                  <div
-                    className="mt-2 flex items-center gap-2"
-                    role="img"
-                    aria-label="Operating in India, USA, Canada and UAE"
-                  >
-                    {OPERATING_IN.map(({ name, Flag }) => (
-                      <Flag key={name} />
-                    ))}
-                  </div>
-                </div>
-              </div>
+            {/* Pill Search Bar */}
+            <div className="mt-7">
+              <GlowingSearchBar />
             </div>
-          </div>
 
-          {/* Timed Hero Showcase Box: 15s Team Image -> 5s Lines Animation -> 15s Character Crowd */}
-          <div className="mt-8 sm:mt-10 pb-4">
-            <div className="relative h-[380px] sm:h-[440px] lg:h-[470px] w-full overflow-hidden rounded-[2px] border border-white/15 bg-[#f6f8ef]">
-              {boxStage === 'image' && (
-                <img
-                  src="/assets/careers_team.webp"
-                  alt="Axia Kairos enterprise consulting team"
-                  draggable={false}
-                  className="h-full w-full select-none object-cover object-center grayscale contrast-[1.06] brightness-[0.96]"
-                />
-              )}
-              {boxStage === 'lines' && (
-                <ConfluenceStreams surface="light" accentColor="#8fb834" />
-              )}
-              {boxStage === 'crowd' && (
-                <ColdEmailCrowdHero
-                  variant="box"
-                  brand="Axia Kairos"
-                  showNav={false}
-                />
-              )}
-              {boxStage !== 'image' && (
+            {/* Supporting Copy */}
+            <p className="mt-6 max-w-[460px] text-[14.5px] leading-[1.6] text-[#475569] sm:text-[15.5px] xl:text-[16.5px]">
+              {h.supportingLine1}
+              <br className="hidden sm:inline" /> {h.supportingLine2}
+            </p>
+          </div>
+        </div>
+
+        {/* Compact Translucent Frosted Dark-Slate 3-Card Bar (01, 02, 03) */}
+        <div className="relative z-10 w-full shrink-0 border-t border-white/15 bg-[#0A192F]/60 backdrop-blur-md">
+          <div className="mx-auto grid max-w-[1680px] grid-cols-1 divide-y divide-white/15 px-0 md:grid-cols-3 md:divide-x md:divide-y-0 sm:px-4 lg:px-8 xl:px-12">
+            {pillarsList.map((pillar, idx) => (
+              <button
+                key={pillar.num}
+                type="button"
+                onClick={() => handlePillarClick(pillar.target, idx)}
+                className="group flex items-center justify-between gap-4 px-6 py-3.5 text-left transition-colors hover:bg-white/[0.06] lg:px-8 lg:py-4 xl:py-5"
+              >
+                <div className="min-w-0">
+                  <span
+                    aria-hidden="true"
+                    className="mb-1.5 block h-px w-6 bg-white/30"
+                  />
+                  <span className="block font-mono text-[10px] font-medium tracking-[0.14em] text-white/55">
+                    {pillar.num}
+                  </span>
+                  <h2 className="mt-1 text-[15px] font-medium tracking-[-0.01em] text-white sm:text-[16px]">
+                    {pillar.title}
+                  </h2>
+                  <p className="mt-0.5 text-[12px] leading-[1.4] text-white/65">
+                    {pillar.description}
+                  </p>
+                </div>
+
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute right-6 top-5 z-10 select-none text-[11px] font-medium uppercase tracking-[0.28em] text-[#20261a]/60"
+                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/30 text-white/80 transition-all group-hover:translate-x-0.5 group-hover:border-white/60 group-hover:bg-white/10 group-hover:text-white"
                 >
-                  AXIA KAIROS
+                  <ArrowRight className="h-3.5 w-3.5" />
                 </span>
-              )}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom White Strip: Compact Scrolling Previous Clients + 01 / 03 Pager (20% reduced height) */}
+      <div className="w-full shrink-0 border-b border-slate-200/80 bg-white py-2 text-[#0B132B] sm:py-2.5">
+        <div className="mx-auto max-w-[1680px] px-6 sm:px-10 lg:px-14 xl:px-20">
+          <p className="mb-1.5 text-[9.5px] font-semibold uppercase tracking-[0.2em] text-[#64748B]">
+            {h.trustedHeading}
+          </p>
+
+          <div className="flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
+            {/* Continuous Scrolling Marquee of Previous Client Brands */}
+            <div className="hero-client-marquee-wrap relative min-w-0 flex-1 overflow-hidden">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-white to-transparent"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-white to-transparent"
+              />
+
+              <div key={logoPage} className="hero-client-marquee items-center">
+                {[0, 1].map((dupIdx) => (
+                  <div
+                    key={dupIdx}
+                    aria-hidden={dupIdx === 1}
+                    className="flex shrink-0 items-center gap-9 pr-9 sm:gap-12 sm:pr-12"
+                  >
+                    {orderedClients.map((client) => (
+                      <React.Fragment key={`${dupIdx}-${client.name}`}>
+                        <div className="flex h-7 shrink-0 items-center select-none sm:h-8">
+                          <img
+                            src={client.img}
+                            alt={client.name}
+                            loading="eager"
+                            decoding="async"
+                            draggable={false}
+                            className="h-[24px] max-w-[145px] w-auto object-contain opacity-85 transition-opacity duration-200 hover:opacity-100 sm:h-[26px]"
+                          />
+                        </div>
+                        <span
+                          aria-hidden="true"
+                          className="h-4 w-px shrink-0 bg-slate-200"
+                        />
+                      </React.Fragment>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* 01 / 03 Pager Controls */}
+            <div className="flex shrink-0 items-center gap-2.5 self-start sm:self-end lg:self-auto">
+              <div className="hidden h-[1.5px] w-10 overflow-hidden bg-slate-200 sm:block" aria-hidden="true">
+                <div
+                  className="h-full bg-[#0B132B] transition-all duration-300"
+                  style={{ width: `${((logoPage + 1) / CLIENT_PAGES.length) * 100}%` }}
+                />
+              </div>
+              <span className="font-mono text-[11px] font-medium tracking-[0.06em] text-[#475569] tabular-nums">
+                {String(logoPage + 1).padStart(2, '0')} / {String(CLIENT_PAGES.length).padStart(2, '0')}
+              </span>
+              <div className="flex items-center gap-1">
+                <button
+                  type="button"
+                  onClick={prevPage}
+                  aria-label="Previous client logos"
+                  className="flex h-6 w-6 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-slate-100 hover:text-[#0B132B]"
+                >
+                  <ChevronLeft className="h-3.5 w-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={nextPage}
+                  aria-label="Next client logos"
+                  className="flex h-6 w-6 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-slate-100 hover:text-[#0B132B]"
+                >
+                  <ChevronRight className="h-3.5 w-3.5" />
+                </button>
+              </div>
             </div>
           </div>
         </div>

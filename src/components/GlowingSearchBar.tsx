@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, Layers, Search, Sparkles, X } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 
 interface SearchCapability {
   id: number;
@@ -49,7 +50,7 @@ interface GlowingSearchBarProps {
 
 export const GlowingSearchBar: React.FC<GlowingSearchBarProps> = ({
   onSelectService,
-  placeholder = 'Search capabilities & services...',
+  placeholder = 'Search for a service...',
   className = '',
 }) => {
   const [query, setQuery] = useState('');
@@ -57,6 +58,7 @@ export const GlowingSearchBar: React.FC<GlowingSearchBarProps> = ({
   const [selectedIndex, setSelectedIndex] = useState(-1);
   const containerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const navigate = useNavigate();
 
   const suggestions = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -89,17 +91,7 @@ export const GlowingSearchBar: React.FC<GlowingSearchBarProps> = ({
       onSelectService(serviceId);
       return;
     }
-    const finish = (window as any).__finishStatement;
-    if (finish) finish();
-    setTimeout(() => {
-      const target =
-        document.getElementById(`dubai-service-${serviceId}`) ||
-        document.getElementById('split');
-      if (target) {
-        const y = target.getBoundingClientRect().top + window.pageYOffset - 120;
-        window.scrollTo({ top: y, behavior: 'smooth' });
-      }
-    }, 80);
+    navigate(`/services#dubai-service-${serviceId}`);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -135,18 +127,19 @@ export const GlowingSearchBar: React.FC<GlowingSearchBarProps> = ({
   return (
     <div
       ref={containerRef}
-      className={`relative w-full max-w-[390px] ${isOpen ? 'z-50' : 'z-20'} ${className}`}
+      className={`relative w-full max-w-[540px] ${isOpen ? 'z-50' : 'z-20'} ${className}`}
     >
-      {/* Outlined Cream/Dark-Stroke Rounded Box with Vertical Line + Right Magnifier Glass */}
+      {/* White Pill Search Bar with Left Search Icon, Divider & Circular Navy Arrow Button */}
       <form
         onSubmit={handleSubmit}
         role="search"
         aria-label="Search capabilities and services"
         onClick={() => inputRef.current?.focus()}
-        className="flex items-center w-full h-[46px] rounded-[7px] bg-[#FAF4E4] border-[1.8px] border-[#111827] pl-3.5 pr-2 cursor-text shadow-[0_2px_10px_rgba(0,0,0,0.16)] transition-shadow focus-within:ring-2 focus-within:ring-[#1ED196]/60"
+        className="flex items-center w-full h-[54px] sm:h-[60px] rounded-full bg-white border border-slate-200/80 pl-5 pr-2 cursor-text shadow-[0_18px_45px_rgba(15,23,42,0.12)] transition-shadow focus-within:ring-2 focus-within:ring-[#0B132B]/20"
       >
+        <Search className="w-[18px] h-[18px] text-[#334155] mr-3 shrink-0 stroke-[1.9]" aria-hidden="true" />
         <label htmlFor="nc-outline-search" className="sr-only">
-          Search capabilities and services
+          Search for a service
         </label>
         <input
           ref={inputRef}
@@ -164,7 +157,7 @@ export const GlowingSearchBar: React.FC<GlowingSearchBarProps> = ({
           onKeyDown={handleKeyDown}
           placeholder={placeholder}
           autoComplete="off"
-          className="w-full bg-transparent text-[13.5px] font-medium text-[#111827] placeholder:text-[#374151]/75 focus:outline-none tracking-[-0.01em]"
+          className="w-full bg-transparent text-[14.5px] font-normal text-[#0B132B] placeholder:text-[#64748B] focus:outline-none tracking-[-0.01em]"
         />
 
         {query && (
@@ -176,42 +169,42 @@ export const GlowingSearchBar: React.FC<GlowingSearchBarProps> = ({
               inputRef.current?.focus();
             }}
             aria-label="Clear search"
-            className="p-1 rounded text-[#374151] hover:text-[#111827] transition-colors shrink-0 mr-1"
+            className="p-1.5 rounded-full text-slate-400 hover:text-slate-700 transition-colors shrink-0 mr-1"
           >
             <X className="w-3.5 h-3.5" />
           </button>
         )}
 
-        {/* Vertical Line Directly in Front of Magnifying Glass */}
+        {/* Vertical Divider */}
         <span
           aria-hidden="true"
-          className="h-[22px] w-[1.5px] bg-[#111827]/35 mx-2 shrink-0"
+          className="h-[24px] w-px bg-slate-200 mx-2.5 shrink-0"
         />
 
-        {/* Right-Side Magnifying Glass Submit Button */}
+        {/* Circular Dark Navy Arrow Submit Button */}
         <button
           type="submit"
           aria-label="Search"
-          title="Search capabilities & services"
-          className="p-1.5 rounded text-[#111827] hover:text-[#073B3A] transition-transform duration-150 hover:scale-105 active:scale-95 focus:outline-none shrink-0"
+          title="Search for a service"
+          className="h-[40px] w-[40px] sm:h-[42px] sm:w-[42px] rounded-full bg-[#091529] hover:bg-[#132645] text-white flex items-center justify-center transition-transform duration-150 hover:scale-105 active:scale-95 focus:outline-none shrink-0"
         >
-          <Search className="w-[17px] h-[17px] stroke-[2.25]" />
+          <ArrowRight className="w-[17px] h-[17px] stroke-[2]" />
         </button>
       </form>
 
       {/* Autocomplete Suggestions Dropdown */}
       {isOpen && (
-        <div className="absolute left-0 right-0 top-[calc(100%+6px)] z-50 rounded-lg bg-[#FAF4E4] border-[1.5px] border-[#111827] shadow-[0_18px_40px_rgba(0,0,0,0.35)] overflow-hidden py-1 text-left">
-          <div className="px-3.5 py-1.5 text-[10px] font-mono uppercase tracking-wider text-[#073B3A] border-b border-[#111827]/15 flex items-center justify-between">
+        <div className="absolute left-0 right-0 top-[calc(100%+8px)] z-50 rounded-2xl bg-white border border-slate-200 shadow-[0_22px_50px_rgba(15,23,42,0.18)] overflow-hidden py-1.5 text-left">
+          <div className="px-4 py-1.5 text-[10px] font-mono uppercase tracking-wider text-[#0B132B]/70 border-b border-slate-100 flex items-center justify-between">
             <span className="flex items-center gap-1.5 font-semibold">
-              <Sparkles className="w-3 h-3" />
+              <Sparkles className="w-3 h-3 text-[#0B132B]" />
               {query.trim() ? 'Matching Capabilities' : 'Core Enterprise Services'}
             </span>
-            <span className="text-[10px] text-[#374151]/70">Enter</span>
+            <span className="text-[10px] text-slate-400">Enter</span>
           </div>
 
           {suggestions.length > 0 ? (
-            <ul role="listbox" className="max-h-[250px] overflow-y-auto divide-y divide-[#111827]/10">
+            <ul role="listbox" className="max-h-[250px] overflow-y-auto divide-y divide-slate-100">
               {suggestions.map((item, idx) => (
                 <li
                   key={item.id}
@@ -222,29 +215,29 @@ export const GlowingSearchBar: React.FC<GlowingSearchBarProps> = ({
                     triggerSelect(item.id);
                   }}
                   onMouseEnter={() => setSelectedIndex(idx)}
-                  className={`px-3.5 py-2 flex items-center justify-between gap-2.5 cursor-pointer transition-colors ${
+                  className={`px-4 py-2.5 flex items-center justify-between gap-2.5 cursor-pointer transition-colors ${
                     idx === selectedIndex
-                      ? 'bg-[#073B3A]/10 text-[#073B3A]'
-                      : 'hover:bg-[#073B3A]/[0.06] text-[#111827]'
+                      ? 'bg-slate-100 text-[#0B132B]'
+                      : 'hover:bg-slate-50 text-[#0B132B]'
                   }`}
                 >
                   <div className="min-w-0">
-                    <div className="flex items-center gap-1.5">
-                      <Layers className="w-3.5 h-3.5 text-[#073B3A] shrink-0" />
-                      <span className="text-[12.5px] font-semibold truncate">
+                    <div className="flex items-center gap-2">
+                      <Layers className="w-3.5 h-3.5 text-[#091529] shrink-0" />
+                      <span className="text-[13px] font-semibold truncate">
                         {item.title}
                       </span>
                     </div>
-                    <p className="text-[11px] text-[#475569] truncate mt-0.5 pl-5">
+                    <p className="text-[11.5px] text-slate-500 truncate mt-0.5 pl-5.5">
                       {item.subtitle}
                     </p>
                   </div>
-                  <ArrowRight className="w-3.5 h-3.5 text-[#073B3A] shrink-0" />
+                  <ArrowRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                 </li>
               ))}
             </ul>
           ) : (
-            <div className="px-3.5 py-2.5 text-xs text-[#475569]">
+            <div className="px-4 py-3 text-xs text-slate-500">
               No matching service found. Press Enter to explore all capabilities.
             </div>
           )}
