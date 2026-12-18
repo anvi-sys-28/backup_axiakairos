@@ -118,10 +118,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     <section
       id="heroSection"
       aria-label="Axia Kairos Hero"
-      className="relative flex w-full flex-col justify-between overflow-x-clip bg-white md:h-[100dvh] md:min-h-[680px]"
+      className="relative flex w-full flex-col justify-between overflow-x-clip bg-white min-h-[100dvh] md:h-[100dvh] md:min-h-[680px]"
     >
       {/* Full-Bleed Architectural Hero Stage filling remaining viewport height above bottom strips */}
-      <div className="relative flex min-h-[500px] flex-1 flex-col justify-between overflow-hidden md:min-h-0">
+      <div className="relative flex min-h-0 flex-1 flex-col justify-between overflow-hidden md:min-h-0">
         {/* Architectural Penthouse Lounge & Sunset Skyline Photo (compressed b.webp) */}
         <img
           src={h.backgroundImage || '/assets/b.webp'}
@@ -153,11 +153,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           }}
         />
 
-        {/* Mobile Readable Translucent Backdrop */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/80 via-white/70 to-white/55 backdrop-blur-[6px] md:hidden"
-        />
+        {/* Mobile readable translucent backdrop removed per request */}
 
         {/* Right Architectural Concrete Wall Vertical Pillars (positioned over the concrete wall) */}
         <div
@@ -179,7 +175,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         </div>
 
         {/* Main Left Hero Copy & Search Pill centered vertically within the hero stage */}
-        <div className="relative z-10 mx-auto flex w-full max-w-[1680px] flex-1 flex-col justify-center px-6 pt-24 pb-8 sm:px-10 lg:px-14 xl:px-20">
+        <div className="relative z-10 mx-auto flex w-full max-w-[1680px] flex-1 flex-col justify-center px-6 pt-16 pb-4 sm:px-10 sm:pt-24 lg:px-14 xl:px-20">
           <div className="max-w-[700px]">
             {/* Eyebrow Label */}
             <p className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10.5px] font-medium uppercase tracking-[0.26em] text-[#475569] sm:text-[11px]">
@@ -199,7 +195,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </p>
 
             {/* Main 2-Line Headline */}
-            <h1 className="text-[clamp(2.35rem,4.1vw,4.25rem)] font-medium leading-[1.06] tracking-[-0.032em] text-[#0B132B]">
+            <h1           className="text-[clamp(2.1rem,4vw,4.25rem)] font-medium leading-[1.06] tracking-[-0.032em] text-[#0B132B]">
               <span className="block">{h.headlineLine1}</span>
               <span className="block text-[#7A889B] sm:whitespace-nowrap">
                 {h.headlineLine2}
@@ -212,16 +208,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </div>
 
             {/* Supporting Copy */}
-            <p className="mt-6 max-w-[460px] text-[14.5px] leading-[1.6] text-[#475569] sm:text-[15.5px] xl:text-[16.5px]">
+            <p className="mt-4 max-w-[460px] text-[14.5px] leading-[1.6] text-[#475569] sm:mt-6 sm:text-[15.5px] xl:text-[16.5px]">
               {h.supportingLine1}
               <br className="hidden sm:inline" /> {h.supportingLine2}
             </p>
           </div>
         </div>
 
-        {/* Compact Translucent Frosted Dark-Slate 3-Card Bar (01, 02, 03) */}
-        <div className="relative z-10 w-full shrink-0 border-t border-white/15 bg-[#0A192F]/60 backdrop-blur-md">
-          <div className="mx-auto grid max-w-[1680px] grid-cols-1 divide-y divide-white/15 px-0 md:grid-cols-3 md:divide-x md:divide-y-0 sm:px-4 lg:px-8 xl:px-12">
+      {/* Compact Translucent Frosted Dark-Slate 3-Card Bar (01, 02, 03) - Desktop */}
+        <div className="hidden md:block relative z-10 w-full shrink-0 border-t border-white/15 bg-[#0A192F]/60 backdrop-blur-md">
+          <div className="mx-auto grid max-w-[1680px] grid-cols-3 divide-x divide-white/15 px-0 sm:px-4 lg:px-8 xl:px-12">
             {pillarsList.map((pillar, idx) => (
               <button
                 key={pillar.num}
@@ -255,12 +251,51 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             ))}
           </div>
         </div>
+
+        {/* Mobile: horizontal scrollable cards (not stacked) */}
+        <div className="md:hidden relative z-10 w-full shrink-0 border-t border-white/15 bg-[#0A192F]/60 backdrop-blur-md px-4 py-3">
+          <div className="flex gap-2.5 overflow-x-auto snap-x snap-mandatory pb-1 no-scrollbar">
+            {pillarsList.map((pillar, idx) => (
+              <button
+                key={pillar.num}
+                type="button"
+                onClick={() => handlePillarClick(pillar.target, idx)}
+                className="group snap-start shrink-0 w-[84%] min-w-[240px] rounded-2xl border border-white/15 bg-white/5 p-3.5 text-left transition-colors hover:bg-white/10 active:scale-[0.99]"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <span
+                      aria-hidden="true"
+                      className="mb-1.5 block h-px w-6 bg-white/30"
+                    />
+                    <span className="block font-mono text-[10px] font-medium tracking-[0.14em] text-white/55">
+                      {pillar.num}
+                    </span>
+                    <h2 className="mt-1 text-[15px] font-medium tracking-[-0.01em] text-white">
+                      {pillar.title}
+                    </h2>
+                    <p className="mt-0.5 text-[12px] leading-[1.4] text-white/65">
+                      {pillar.description}
+                    </p>
+                  </div>
+
+                  <span
+                    aria-hidden="true"
+                    className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/30 text-white/80 transition-all group-hover:border-white/60 group-hover:bg-white/10 group-hover:text-white"
+                  >
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </span>
+                </div>
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
 
       {/* Bottom White Strip: Compact Scrolling Previous Clients + 01 / 03 Pager (20% reduced height) */}
-      <div className="w-full shrink-0 border-b border-slate-200/80 bg-white py-2 text-[#0B132B] sm:py-2.5">
+      <div className="hero-trusted-strip w-full shrink-0 border-b border-slate-200/80 bg-white py-1 text-[#0B132B] sm:py-2.5">
         <div className="mx-auto max-w-[1680px] px-6 sm:px-10 lg:px-14 xl:px-20">
-          <p className="mb-1.5 text-[9.5px] font-semibold uppercase tracking-[0.2em] text-[#64748B]">
+          <p className="mb-1 text-[9.5px] font-semibold uppercase tracking-[0.2em] text-[#64748B]">
             {h.trustedHeading}
           </p>
 
@@ -285,14 +320,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   >
                     {orderedClients.map((client) => (
                       <React.Fragment key={`${dupIdx}-${client.name}`}>
-                        <div className="flex h-7 shrink-0 items-center select-none sm:h-8">
+                        <div className="flex h-6 shrink-0 items-center select-none sm:h-8">
                           <img
                             src={client.img}
                             alt={client.name}
                             loading="eager"
                             decoding="async"
                             draggable={false}
-                            className="h-[24px] max-w-[145px] w-auto object-contain opacity-85 transition-opacity duration-200 hover:opacity-100 sm:h-[26px]"
+                            className="h-[20px] max-w-[145px] w-auto object-contain opacity-85 transition-opacity duration-200 hover:opacity-100 sm:h-[26px]"
                           />
                         </div>
                         <span

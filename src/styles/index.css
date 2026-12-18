@@ -130,3 +130,10 @@ fieldset[data-editor-locked="false"] {
   opacity: 1;
   transition: filter 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease;
 }
+
+/* Hide the hero trusted-client strip on very short screens so the hero fits */
+@media (max-height: 639px) {
+  .hero-trusted-strip {
+    display: none;
+  }
+}
